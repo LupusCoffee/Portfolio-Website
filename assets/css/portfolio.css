@@ -1,0 +1,11 @@
+/* Portfolio fixes that replace what Squarespace scripts used to do at runtime. */
+.pf-bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sqs-video-background-native { position: absolute; inset: 0; overflow: hidden; }
+.sqs-native-video .native-video-player { width: 100%; overflow: hidden; }
+.sqs-video-wrapper { position: relative; width: 100%; height: 100%; }
+.embed-block-wrapper { position: relative; }
+.pf-form-success { text-align: center; padding: 6%; color: var(--tweak-form-block-caption-color-on-background, inherit); font-family: "Source Code Pro", monospace; }
+.pf-form-error { color: #ff2d55; font-family: "Source Code Pro", monospace; margin-top: 12px; }
+.pf-simple-block { height: 100%; }
+/* Squarespace header is replaced by the custom header bar */
+header#header { display: none !important; }
