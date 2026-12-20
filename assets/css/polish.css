@@ -1,0 +1,68 @@
+/* Subtle motion that makes the page feel finished. Active when <body> has class pf-polish. */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* hero: title and subtitle ease in once on load, the line draws from the left */
+  .pf-polish .pf-hero-in { animation: pfp-in .9s cubic-bezier(.2,.7,.2,1) both; }
+  .pf-polish .pf-hero-line hr { transform-origin: left center; animation: pfp-draw 1s .35s cubic-bezier(.65,0,.35,1) both; }
+  @keyframes pfp-in { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes pfp-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* content fades up softly when it scrolls into view */
+  .pf-polish .pf-reveal { opacity: 0; translate: 0 18px; transition: opacity .75s ease, translate .75s cubic-bezier(.2,.7,.2,1); }
+  .pf-polish .pf-reveal.pf-in { opacity: 1; translate: 0 0; }
+
+  /* header: links get a sliding underline, the bar gets a shadow once you scroll */
+  .pf-polish #site-header-desktop .nav-link:not(:first-child) { position: relative; }
+  .pf-polish #site-header-desktop > div .nav-link::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: calc(50% - 16px); height: 2px; background: #F2405F;
+    transform: scaleX(0); transform-origin: right center; transition: transform .3s cubic-bezier(.65,0,.35,1);
+  }
+  .pf-polish #site-header-desktop > div .nav-link:hover::after { transform: scaleX(1); transform-origin: left center; }
+  .pf-polish #site-header-desktop .nav-icon svg { transition: transform .25s ease, fill .2s ease; }
+  .pf-polish #site-header-desktop .nav-icon:hover svg { transform: translateY(-2px); }
+  .pf-polish #site-header-desktop { transition: top .3s ease, box-shadow .3s ease !important; }
+  .pf-polish.pf-scrolled #site-header-desktop { box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+
+  /* project cards: smoother easing on the existing hover, tags warm up on hover */
+  .pf-polish [id^="proj-"] .card, .pf-polish [id^="proj-"] .media, .pf-polish [id^="proj-"] .titlebar, .pf-polish [id^="proj-"] .date {
+    transition-timing-function: cubic-bezier(.2,.7,.2,1) !important; transition-duration: .45s !important; }
+  .pf-polish [id^="proj-"] .tag { transition: background-color .3s ease, border-color .3s ease, color .3s ease; }
+  .pf-polish [id^="proj-"]:hover .tag { background-color: #160b0e; }
+  .pf-polish [id^="proj-"] .tag:hover { background-color: #2a0d14; border-color: #ff5c7a; }
+
+  /* other projects strip: cards lift, media zooms slightly */
+  .pf-polish #moe-project-carousel .project-card { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .pf-polish #moe-project-carousel .project-card:hover { transform: translateY(-6px); }
+  .pf-polish #moe-project-carousel .project-media video, .pf-polish #moe-project-carousel .project-media img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .pf-polish #moe-project-carousel .project-card:hover .project-media video,
+  .pf-polish #moe-project-carousel .project-card:hover .project-media img { transform: scale(1.06); }
+  .pf-polish #moe-project-carousel .carousel-btn { transition: background-color .25s ease, color .25s ease, transform .18s ease; }
+  .pf-polish #moe-project-carousel .carousel-btn:hover { background: #ff2855; color: #101010; }
+
+  /* skills: cards lift with a soft red glow */
+  .pf-polish .skill-card { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease !important; }
+  .pf-polish .skill-card:hover { transform: translateY(-6px) !important; box-shadow: 0 14px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(255,45,85,.35); }
+
+  /* skills background: the gradient breathes very slowly */
+  .pf-polish .pf-bg-radial { animation: pfp-breathe 14s ease-in-out infinite alternate; background-size: 130% 130% !important; background-position: 50% 50%; }
+  @keyframes pfp-breathe { from { background-position: 42% 46%; } to { background-position: 58% 54%; } }
+
+  /* "let's connect": red fills in from the left on hover */
+  .pf-polish .cta-btn { position: relative; overflow: hidden; isolation: isolate; transition: color .35s ease, border-color .35s ease !important; }
+  .pf-polish .cta-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #ff2a4d;
+    transform: scaleX(0); transform-origin: left center; transition: transform .45s cubic-bezier(.65,0,.35,1); }
+  .pf-polish .cta-btn:hover { background: rgba(0,0,0,.25) !important; color: #101010 !important; border-color: #ff2a4d !important; }
+  .pf-polish .cta-btn:hover::before { transform: scaleX(1); }
+
+  /* social and contact icons */
+  .pf-polish .icon-row a img { transition: transform .3s cubic-bezier(.2,.7,.2,1), filter .3s ease !important; }
+  .pf-polish .icon-row a:hover img { transform: translateY(-3px) scale(1.12) !important; filter: drop-shadow(0 4px 10px rgba(255,40,85,.45)); }
+  .pf-polish .sqs-svg-icon--wrapper { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+  .pf-polish .sqs-svg-icon--wrapper:hover { transform: translateY(-3px); }
+  .pf-polish .sqs-html-content a { transition: color .2s ease, opacity .2s ease; }
+}
+
+/* Tag boxes on project pages: every row in a tag grid is as tall as the tallest tag, so a tag whose text wraps
+   onto two lines never makes its row bigger than the others. */
+.tag-grid { grid-auto-rows: 1fr !important; }
+.tag-grid > .tag { height: 100%; box-sizing: border-box; }

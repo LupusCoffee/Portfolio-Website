@@ -1,0 +1,283 @@
+/* Zoomable diagram and slide gallery used inside shared page blocks (parts.css). One copy for every page. */
+
+/* ---------- zoomable diagram ---------- */
+
+  
+
+  /* RED BORDER FILLS ENTIRE BLOCK */
+  .diagram-box {
+    position: absolute !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    border: 1px solid #e32646;
+    background: #111;
+    overflow: hidden;
+    cursor: zoom-in;
+    text-decoration: none;
+  }
+
+  .diagram-box img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+
+  /* FULLSCREEN VIEWER */
+  .diagram-fullscreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    background: #111;
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .diagram-fullscreen.is-open { display: block; }
+  .diagram-fullscreen.is-dragging { cursor: grabbing; }
+
+  .diagram-fullscreen img {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    transform-origin: 0 0;
+    pointer-events: none;
+    -webkit-user-drag: none;
+    visibility: hidden;
+  }
+
+  /* CLOSE BUTTON */
+  .diagram-close {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2147483647;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    margin: 0;
+
+    background: rgba(17, 17, 17, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+
+    color: white;
+    font: 28px/1 Arial, sans-serif;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+
+  .diagram-close:hover,
+  .diagram-close:focus-visible {
+    background: #e32646;
+    border-color: #e32646;
+    color: white;
+    outline: none;
+  }
+
+  /* HINT TEXT */
+  .diagram-hint {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2147483647;
+    padding: 8px 14px;
+    background: rgba(17, 17, 17, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.7);
+    font: 13px/1.2 Arial, sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  body.diagram-lock { overflow: hidden !important; }
+
+
+/* ---------- slide gallery ---------- */
+
+  
+
+  /* RED BORDER FILLS ENTIRE BLOCK */
+  .mg-box {
+    position: absolute !important; inset: 0 !important;
+    width: 100% !important; height: 100% !important;
+    box-sizing: border-box !important;
+    border: 1px solid #e32646; background: #111;
+    overflow: hidden; cursor: zoom-in; touch-action: pan-y;
+    user-select: none; -webkit-user-select: none; outline: none;
+  }
+
+  /* SLIDES */
+  .mg-track {
+    display: flex !important; width: 100% !important; height: 100% !important;
+    margin: 0 !important; padding: 0 !important;
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .mg-slide {
+    position: relative; flex: 0 0 100% !important;
+    width: 100% !important; height: 100% !important;
+    margin: 0 !important; overflow: hidden;
+  }
+  .mg-slide img, .mg-slide video {
+    display: block !important;
+    width: 100% !important; height: 100% !important;
+    max-width: 100% !important; max-height: 100% !important;
+    object-fit: contain !important; object-position: center !important;
+    pointer-events: none; -webkit-user-drag: none;
+  }
+
+  /* DESCRIPTION ON HOVER (FULL WIDTH) */
+  .mg-caption {
+    position: absolute !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+    width: 100% !important; max-width: none !important; margin: 0 !important;
+    box-sizing: border-box !important; z-index: 1;
+    padding: 14px 18px;
+    background: rgba(17, 17, 17, 0.92); border-top: 1px solid #e32646;
+    transform: translateY(101%); transition: transform 0.25s ease; pointer-events: none;
+  }
+  .mg-box:hover .mg-caption, .mg-box:focus-visible .mg-caption { transform: translateY(0); }
+  @media (hover: none) { .mg-caption { transform: translateY(0); } }
+  .mg-caption-title { color: white; font: normal 14px/1.3 Arial, sans-serif; }
+  .mg-caption-tag { margin-top: 4px; color: white; font: bold 12px/1.3 Arial, sans-serif; letter-spacing: 0.05em; }
+
+  /* ARROWS ON THE BOX */
+  .mg-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+    display: flex !important; align-items: center; justify-content: center;
+    width: 40px; height: 40px; padding: 0 !important; margin: 0 !important; box-sizing: border-box;
+    background: rgba(17, 17, 17, 0.85); border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    color: white; line-height: 0; cursor: pointer; transition: background 0.15s, border-color 0.15s;
+  }
+  .mg-arrow svg { display: block !important; width: 18px !important; height: 18px !important; pointer-events: none; }
+  .mg-prev { left: 12px; }
+  .mg-next { right: 12px; }
+  .mg-arrow:hover, .mg-arrow:focus-visible { background: #e32646; border-color: #e32646; outline: none; }
+
+  /* FULLSCREEN VIEWER */
+  .mg-fullscreen {
+    display: none; position: fixed; inset: 0; z-index: 2147483647;
+    background: #111; overflow: hidden; touch-action: none; cursor: grab;
+    user-select: none; -webkit-user-select: none;
+  }
+  .mg-fullscreen.is-open { display: block !important; }
+  .mg-fullscreen.is-dragging { cursor: grabbing; }
+  .mg-fullscreen .mg-fs-media {
+    position: absolute !important; top: 0 !important; left: 0 !important;
+    width: auto !important; height: auto !important;
+    max-width: none !important; max-height: none !important; margin: 0 !important;
+    transform-origin: 0 0; pointer-events: none; -webkit-user-drag: none;
+    visibility: hidden;
+  }
+
+  /* FULLSCREEN BUTTONS (CLOSE + ARROWS) */
+  .mg-fs-close, .mg-fs-arrow {
+    position: fixed; z-index: 2147483647;
+    display: flex !important; align-items: center; justify-content: center;
+    width: 48px; height: 48px; padding: 0 !important; margin: 0 !important; box-sizing: border-box;
+    background: rgba(17, 17, 17, 0.85); border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    color: white; line-height: 0; cursor: pointer; transition: background 0.15s, border-color 0.15s;
+  }
+  .mg-fs-close svg, .mg-fs-arrow svg { display: block !important; width: 22px !important; height: 22px !important; pointer-events: none; }
+  .mg-fs-close { top: 20px; right: 20px; }
+  .mg-fs-arrow { top: 50%; transform: translateY(-50%); }
+  .mg-fs-prev { left: 20px; }
+  .mg-fs-next { right: 20px; }
+  .mg-fs-close:hover, .mg-fs-close:focus-visible,
+  .mg-fs-arrow:hover, .mg-fs-arrow:focus-visible { background: #e32646; border-color: #e32646; outline: none; }
+
+  /* FULLSCREEN DESCRIPTION */
+  .mg-fs-caption {
+    position: fixed; top: 20px; left: 20px; z-index: 2147483647;
+    max-width: calc(100vw - 120px); padding: 12px 16px;
+    background: rgba(17, 17, 17, 0.85); border: 1px solid rgba(255, 255, 255, 0.15);
+    border-left: 3px solid #e32646; pointer-events: none;
+  }
+  .mg-fs-counter { margin-top: 6px; color: rgba(255, 255, 255, 0.5); font: 12px/1.2 Arial, sans-serif; }
+
+  /* VIDEO CONTROLS (play, pause, seek) */
+  .mg-fs-controls {
+    position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); z-index: 2147483647;
+    display: none; align-items: center; gap: 12px;
+    width: min(640px, 92vw); padding: 8px 12px; box-sizing: border-box;
+    background: rgba(17, 17, 17, 0.85); border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.85); font: 13px/1 Arial, sans-serif; cursor: default;
+  }
+  .mg-fullscreen.is-video .mg-fs-controls { display: flex; }
+  .mg-fs-play {
+    flex: none; width: 32px; height: 32px; padding: 0 !important; margin: 0 !important;
+    background: transparent; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 0;
+    color: white; font: 14px/1 Arial, sans-serif; cursor: pointer;
+  }
+  .mg-fs-play:hover, .mg-fs-play:focus-visible { background: #e32646; border-color: #e32646; outline: none; }
+  .mg-fs-seek { flex: 1; min-width: 0; margin: 0; accent-color: #e32646; cursor: pointer; }
+  .mg-fs-time { flex: none; min-width: 84px; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* HINT TEXT */
+  .mg-fs-hint {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 2147483647;
+    padding: 8px 14px;
+    background: rgba(17, 17, 17, 0.85); border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.7); font: 13px/1.2 Arial, sans-serif;
+    white-space: nowrap; pointer-events: none;
+  }
+  body.mg-lock { overflow: hidden !important; }
+
+
+/* inside a shared media frame the frame already draws the red border */
+.pf-media .diagram-box, .pf-media .mg-box { border: 0 !important; }
+
+/* single expanding video or picture: a gallery with one slide shows no arrows, counter or caption */
+.mg-single .mg-arrow, .mg-single .mg-caption,
+.mg-fullscreen.mg-single .mg-fs-arrow, .mg-fullscreen.mg-single .mg-fs-counter, .mg-fullscreen.mg-single .mg-fs-caption { display: none !important; }
+
+/* big unmute button on full screen videos that have sound */
+.pf-unmute { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2147483647; display: none; align-items: center; gap: 14px; padding: 22px 34px; border: 2px solid #ff2d55; background: rgba(13, 13, 13, 0.88); color: #ff2d55; font: 700 22px/1 "Source Code Pro", monospace; letter-spacing: 0.1em; cursor: pointer; }
+.pf-unmute svg { width: 40px; height: 40px; }
+.pf-unmute:hover { background: #ff2d55; color: #101010; }
+.mg-fullscreen.pf-has-sound.pf-muted .pf-unmute { display: flex; }
+
+/* the same button on the page: appears while hovering a video that has sound (always shown on touch screens) */
+.mg-box .pf-unmute--inline { display: none; padding: 14px 22px; font-size: 16px; gap: 10px; }
+.mg-box .pf-unmute--inline svg { width: 28px; height: 28px; }
+.mg-box:hover .pf-unmute--inline { display: flex; }
+@media (hover: none) { .mg-box .pf-unmute--inline { display: flex; } }
+
+/* control bar on single videos on the page: shows while hovering (always on touch screens) */
+.pf-vbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.55)); font-family: "Source Code Pro", monospace; color: #e8e8e8; opacity: 0; transition: opacity .2s ease; cursor: default; }
+.mg-box:hover .pf-vbar, .pf-vbar:focus-within { opacity: 1; }
+@media (hover: none) { .pf-vbar { opacity: 1; } }
+.pf-vbar__btn { flex-shrink: 0; padding: 6px 10px; border: 1px solid #ff2d55; background: rgba(13, 13, 13, 0.8); color: #ff2d55; font: 700 12px/1 "Source Code Pro", monospace; letter-spacing: 0.08em; cursor: pointer; }
+.pf-vbar__btn:hover { background: #ff2d55; color: #101010; }
+.pf-vbar__play { min-width: 34px; }
+.pf-vbar__seek { flex: 1; min-width: 40px; accent-color: #ff2d55; cursor: pointer; }
+.pf-vbar__time { flex-shrink: 0; font-size: 12px; white-space: nowrap; }
+@media (max-width: 767px) { .pf-vbar { gap: 8px; padding: 8px 10px; } .pf-vbar__btn { padding: 6px 8px; font-size: 11px; } .pf-vbar__time { display: none; } }
+
+/* SOUND ON / OFF in the full screen controls */
+.pf-fs-sound { flex-shrink: 0; padding: 6px 10px; border: 1px solid #ff2d55; background: rgba(13, 13, 13, 0.8); color: #ff2d55; font: 700 12px/1 "Source Code Pro", monospace; letter-spacing: 0.08em; cursor: pointer; }
+.pf-fs-sound:hover { background: #ff2d55; color: #101010; }
