@@ -248,7 +248,7 @@
 /* closing band: ends a system section that has no reflection (page grey fading into matte black, like the original pages) */
 .pf-closing-band { height: 140px; background: linear-gradient(to bottom, var(--pf-page), var(--pf-dark)); }   /* twice the gap under the reflection cards (140px) */
 .pf-sys__body:has(.pf-sys__rows):not(:has(.pf-sys__code, .pf-sys__buttons)) { padding-bottom: 140px; }   /* only videos and text: double gap down to the reflection */
-@media (max-width: 767px) { .pf-sys__body:has(.pf-sys__rows):not(:has(.pf-sys__code, .pf-sys__buttons)) { padding-bottom: 168px; } }
+@media (max-width: 767px) { .pf-sys__body:has(.pf-sys__rows):not(:has(.pf-sys__code, .pf-sys__buttons)) { padding-bottom: 84px; } }   /* phones: last picture to the reflection is half the old gap */
 .pf-sys__body:has(+ .pf-closing-band) { padding-bottom: 0 !important; }   /* the band starts right under the last module */
 @media (max-width: 767px) { .pf-closing-band { height: 96px; } }   /* twice the phone gap under the reflection cards */
 
