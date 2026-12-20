@@ -767,3 +767,6 @@
   /* section titles scale with the window too (56px at the 2557 pixel wide screen) and never wrap */
   .pf-sys__title.system-title { font-size: 2.19vw !important; max-width: none; white-space: nowrap !important; }   /* always one line, exactly as on the full screen */
 }
+@media (max-width: 767px) {
+  .pf-sys__title.system-title { white-space: nowrap !important; }   /* one line on phones too; the site script shrinks a long title to fit the screen */
+}
