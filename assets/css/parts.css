@@ -763,3 +763,7 @@
   .pf-row__text .pf-rich p, .pf-box .pf-rich p { font-size: clamp(6px, 1.05vw, 28px) !important; }
   .pf-row__caption { font-size: clamp(5px, 0.7vw, 18px); }
 }
+@media (min-width: 768px) {
+  /* section titles scale with the window too (56px at the 2557 pixel wide screen), so they wrap the same at every width */
+  .pf-sys__title.system-title { font-size: 2.19vw !important; text-wrap: balance; }   /* two even lines, never one word left alone */
+}
