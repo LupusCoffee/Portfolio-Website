@@ -2272,6 +2272,11 @@ system_desktop
   body.menu-open {
     overflow: hidden;
   }
+
+  /* header never crowds the logo: spacing shrinks with the window */
+  .desktop-header-bar { padding: 0 clamp(24px, 5.5vw, 80px) !important; gap: 40px; }
+  .desktop-header-bar > a { flex-shrink: 0; white-space: nowrap; }
+  .desktop-header-bar > div { gap: clamp(18px, 3.2vw, 50px) !important; }
 </style>
 <div class="desktop-header-bar" data-preserve-html-node="true" id="site-header-desktop" style="position:fixed; top:0px; left:0; width:100%; height:145px; z-index:9999; justify-content:space-between; align-items:center; padding:0 80px; background:#1a1a1a; font-family:monospace; box-sizing:border-box; transition: top 0.3s ease;">
 <a class="nav-link" data-preserve-html-node="true" href="index.html" style="color:#fff; font-weight:bold; font-size:29px; text-decoration:none; line-height:1; display:flex; align-items:center; height:100%;">diab.moe();</a>
