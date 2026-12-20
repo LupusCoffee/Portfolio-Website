@@ -756,3 +756,10 @@
   .fe-block-75552626f9a5795ff8ed .sqs-block, .fe-block-500cd8a4768479ff9e37 .sqs-block,
   .fe-block-75552626f9a5795ff8ed .sqs-block-content, .fe-block-500cd8a4768479ff9e37 .sqs-block-content { height: auto !important; min-height: 0 !important; position: relative !important; }
 }
+
+/* wide screens: row text, box text and captions scale with the window width, so the lines break the same at every width
+   (20px text and 13px captions at the 2557 pixel wide screen, shrinking in step with the window) */
+@media (min-width: 768px) {
+  .pf-row__text .pf-rich p, .pf-box .pf-rich p { font-size: clamp(12px, 0.78vw, 20px) !important; }
+  .pf-row__caption { font-size: clamp(10px, 0.51vw, 13px); }
+}
