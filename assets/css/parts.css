@@ -758,8 +758,8 @@
 }
 
 /* wide screens: row text, box text and captions scale with the window width, so the lines break the same at every width
-   (about 60 letters per line at every width: 13px text at 1280 wide, 20px at 1920, 27px at 2557) */
+   (about 60 letters per line at every width down to the phone layout: 8px text at 768 wide, 13px at 1280, 20px at 1920, 27px at 2557) */
 @media (min-width: 768px) {
-  .pf-row__text .pf-rich p, .pf-box .pf-rich p { font-size: clamp(13px, 1.05vw, 28px) !important; }
-  .pf-row__caption { font-size: clamp(11px, 0.7vw, 18px); }
+  .pf-row__text .pf-rich p, .pf-box .pf-rich p { font-size: clamp(6px, 1.05vw, 28px) !important; }
+  .pf-row__caption { font-size: clamp(5px, 0.7vw, 18px); }
 }
