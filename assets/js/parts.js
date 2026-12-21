@@ -791,7 +791,8 @@
       if (src) audio.src = src; else audio.removeAttribute('src');
       p.classList.toggle('is-silent', !src);
       title.textContent = t.querySelector('.pf-player__name').textContent;
-      var tpl = t.querySelector('template'); text.innerHTML = tpl ? tpl.innerHTML : '';
+      var tpl = t.querySelector('template');
+      if (text) { text.innerHTML = tpl ? tpl.innerHTML : ''; text.style.display = text.textContent.trim() ? '' : 'none'; }   // a track without a description shows no box
       showMedia(t);
       seek.value = 0; now.textContent = '0:00'; end.textContent = '0:00';
       if (seen || start) loadPeaks(src, i); else { peaks = null; draw(); }
