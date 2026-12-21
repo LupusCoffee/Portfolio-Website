@@ -786,117 +786,26 @@
   </style><style class="transform-overrides-vars">
 </style></div></div></div><div class="fe-block fe-block-32dd2fa9f384acb7e586"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-code code-block" data-block-type="1337" data-definition-name="website.components.code" data-sqsp-block="code" data-website-component-id="32dd2fa9f384acb7e586" id="block-32dd2fa9f384acb7e586"><div class="sqs-block-content"><div class="sqs-code-container"><link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
 <style>
-#proj-viscerate-tsd{ box-sizing:border-box; container-type:inline-size; }
-#proj-viscerate-tsd *{ box-sizing:border-box; }
-#proj-viscerate-tsd a{ display:block; text-decoration:none; color:inherit; }
-#proj-viscerate-tsd .card{ position:relative; border-radius:12px; padding:18px; background:transparent; transition: transform .2s ease, box-shadow .2s ease; }
-#proj-viscerate-tsd:hover .card{ transform:scale(1.02); box-shadow:0 18px 40px rgba(0,0,0,.35); }
-#proj-viscerate-tsd .date{ position:absolute; right:18px; top:-6px; color:#ff2d55; font-family:"Source Code Pro", monospace; letter-spacing:.14em; font-weight:900; font-size:17px; transition: transform .25s ease; }
-#proj-viscerate-tsd:hover .date{ transform:translateX(34px); }
-#proj-viscerate-tsd .media{ position:relative; border:2px solid #ff2d55; margin-top:20px; transform-origin:center center; transition: transform .35s ease; z-index:2; overflow:hidden; }
-#proj-viscerate-tsd:hover .media{ transform:scale(1.08); z-index:5; }
-#proj-viscerate-tsd .ratio{ position:relative; width:100%; padding-top:56.25%; overflow:hidden; }
-#proj-viscerate-tsd img, #proj-viscerate-tsd video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%; pointer-events:none; }
-#proj-viscerate-tsd .titlebar{ background:#0b0b0d; padding:12px 22px; padding-right:90px; margin-top:-30px; margin-left:-10px; width:fit-content; transition: transform .35s ease; position:relative; z-index:6; }
-#proj-viscerate-tsd:hover .titlebar{ transform:translateX(-25px); }
-#proj-viscerate-tsd .title{ color:#ff2d55; font-family:"Source Code Pro", monospace; font-weight:700; letter-spacing:.07em; line-height:1; white-space:nowrap; font-size:clamp(35px, 3.2cqi, 56px);  }
-#proj-viscerate-tsd .tags{ margin-top:16px; display:grid; grid-template-columns:1fr 1fr;  gap:14px; position:relative; z-index:1; }
-#proj-viscerate-tsd .tag{ border:1px solid #ff2d55; background:#0d0d0d; padding:16px; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.1; font-family:"Source Code Pro", monospace; font-size:clamp(16px, 1.4cqi, 20px); min-height:64px; }
-#proj-viscerate-tsd .tag.full{ grid-column:1 / -1; }
-@media (max-width:1700px){
-  #proj-viscerate-tsd .title{ white-space:normal; letter-spacing:.14em; text-align:left; font-size:clamp(21px, 3.2cqi, 56px); }
-  #proj-viscerate-tsd .titlebar{ padding-right:90px; }
-  #proj-viscerate-tsd .tag{ font-size:clamp(12px, 1.1cqi, 17px); line-height:0.95; padding:16px; min-height:64px; }
-  #proj-viscerate-tsd .date{ font-size:13px; top:2px; }
-}
-@media (max-width:1400px){ #proj-viscerate-tsd .title{ font-size:clamp(15px, 3.2cqi, 56px); } }
-@media (max-width:900px){ #proj-viscerate-tsd .title{ font-size:clamp(12px, 3.2cqi, 56px); } }
-@media (max-width:640px){
-  #proj-viscerate-tsd .title{ white-space:normal; letter-spacing:.14em; }
-  #proj-viscerate-tsd .tag{ font-size:clamp(15px, 1.0cqi, 15px); padding:10px; }
-}
-
-@media (min-width:768px){
-  #proj-viscerate-tsd .tags{ grid-auto-rows:minmax(72px, auto); }
-  #proj-viscerate-tsd .tag{ min-height:0; }}
-/* at every width the tags stay inside the card and the title bar never sticks out past it; words are never split */
-#proj-viscerate-tsd .tags > .tag{ min-width:0; overflow-wrap:normal; word-break:keep-all; }
-#proj-viscerate-tsd .titlebar{ max-width:calc(100% + 10px); }
-#proj-viscerate-tsd .title{ overflow-wrap:normal; word-break:keep-all; }
-
-#proj-viscerate-tsd .titlebar{ width:98% !important; max-width:none !important; box-sizing:border-box !important; display:flex !important; align-items:center !important; justify-content:flex-start !important; }
-#proj-viscerate-tsd .titlebar .title{ width:auto !important; white-space:nowrap !important; letter-spacing:.07em !important; }
-@media (min-width:768px){
-  #proj-viscerate-tsd .titlebar{ height:3.58vw !important; padding:0 1.32vw !important; }
-  #proj-viscerate-tsd .titlebar .title{ font-size:min(1.92vw, calc(38vw / 6.03)) !important; }
-  /* the tags scale with the window in the same way: text, box height and inner space */
-  #proj-viscerate-tsd .tags{ grid-auto-rows:minmax(4.36vw, auto) !important; }
-  #proj-viscerate-tsd .tag{ font-size:0.98vw !important; padding:0.6vw 0.65vw !important; line-height:1.1 !important; }
-}
-</style>
-<div id="proj-viscerate-tsd">
-<a href="viscerate.html">
-<div class="card">
-<div class="date">2025</div>
-<div class="media">
-<div class="ratio">
-<video data-pf-autoplay="" loop="" muted="" playsinline="" preload="none">
-<source src="https://pub-16d87adc010f4ebbac1090ca540710c9.r2.dev/viscerate_showcasev2.mp4" type="video/mp4"/>
-</video>
-</div>
-</div>
-<div class="titlebar">
-<div class="title">VISCERATE</div>
-</div>
-<div class="tags">
-<div class="tag">Stat Modifier System</div>
-<div class="tag">Audio Programming &amp; Wwise</div>
-<div class="tag">Enemy AI</div>
-<div class="tag">Unreal Engine, C++, Blueprints</div>
-</div>
-</div>
-</a>
-</div></div><style class="transform-vars">
-    .fe-block-32dd2fa9f384acb7e586 {
-      --opacity: 100%;
-      --translate-x: 0px;
-      --translate-y: 0px;
-      --rotation: 0deg;
-      --scale-x: 100%;
-      --scale-y: 100%;
-      --skew-x: 0deg;
-      --skew-y: 0deg;
-      --origin-x: 50%;
-      --origin-y: 50%;
-      --block-transform: none;
-
-      opacity: var(--opacity, 1);
-      transform: var(--block-transform);
-      transform-origin: var(--origin-x) var(--origin-y);
-    }
-  </style><style class="transform-overrides-vars">
-</style></div></div></div><div class="fe-block fe-block-9945d341612cfd1b96ab"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-code code-block" data-block-type="1337" data-definition-name="website.components.code" data-sqsp-block="code" data-website-component-id="9945d341612cfd1b96ab" id="block-9945d341612cfd1b96ab"><div class="sqs-block-content"><div class="sqs-code-container"><link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
-<style>
 #proj-galdr-tsd{ box-sizing:border-box; container-type:inline-size; }
 #proj-galdr-tsd *{ box-sizing:border-box; }
 #proj-galdr-tsd a{ display:block; text-decoration:none; color:inherit; }
 #proj-galdr-tsd .card{ position:relative; border-radius:12px; padding:18px; background:transparent; transition: transform .2s ease, box-shadow .2s ease; }
 #proj-galdr-tsd:hover .card{ transform:scale(1.02); box-shadow:0 18px 40px rgba(0,0,0,.35); }
-#proj-galdr-tsd .date{ position:absolute; left:18px; top:-6px; color:#ff2d55; font-family:"Source Code Pro", monospace; letter-spacing:.14em; font-weight:900; font-size:17px; transition: transform .25s ease; }
-#proj-galdr-tsd:hover .date{ transform:translateX(-34px); }
+#proj-galdr-tsd .date{ position:absolute; right:18px; top:-6px; color:#ff2d55; font-family:"Source Code Pro", monospace; letter-spacing:.14em; font-weight:900; font-size:17px; transition: transform .25s ease; }
+#proj-galdr-tsd:hover .date{ transform:translateX(34px); }
 #proj-galdr-tsd .media{ position:relative; border:2px solid #ff2d55; margin-top:20px; transform-origin:center center; transition: transform .35s ease; z-index:2; overflow:hidden; }
 #proj-galdr-tsd:hover .media{ transform:scale(1.08); z-index:5; }
 #proj-galdr-tsd .ratio{ position:relative; width:100%; padding-top:56.25%; overflow:hidden; }
 #proj-galdr-tsd img, #proj-galdr-tsd video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%; pointer-events:none; }
-#proj-galdr-tsd .titlebar{ background:#0b0b0d; padding:12px 22px; padding-left:90px; margin-top:-30px; margin-right:-10px; margin-left:auto; width:fit-content; transition: transform .35s ease; position:relative; z-index:6; }
-#proj-galdr-tsd:hover .titlebar{ transform:translateX(25px); }
-#proj-galdr-tsd .title{ color:#ff2d55; font-family:"Source Code Pro", monospace; font-weight:700; letter-spacing:.07em; line-height:1; white-space:nowrap; font-size:clamp(35px, 3.2cqi, 56px); text-align:right; }
+#proj-galdr-tsd .titlebar{ background:#0b0b0d; padding:12px 22px; padding-right:90px; margin-top:-30px; margin-left:-10px; width:fit-content; transition: transform .35s ease; position:relative; z-index:6; }
+#proj-galdr-tsd:hover .titlebar{ transform:translateX(-25px); }
+#proj-galdr-tsd .title{ color:#ff2d55; font-family:"Source Code Pro", monospace; font-weight:700; letter-spacing:.07em; line-height:1; white-space:nowrap; font-size:clamp(35px, 3.2cqi, 56px);  }
 #proj-galdr-tsd .tags{ margin-top:16px; display:grid; grid-template-columns:1fr 1fr;  gap:14px; position:relative; z-index:1; }
 #proj-galdr-tsd .tag{ border:1px solid #ff2d55; background:#0d0d0d; padding:16px; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.1; font-family:"Source Code Pro", monospace; font-size:clamp(16px, 1.4cqi, 20px); min-height:64px; }
 #proj-galdr-tsd .tag.full{ grid-column:1 / -1; }
 @media (max-width:1700px){
   #proj-galdr-tsd .title{ white-space:normal; letter-spacing:.14em; text-align:left; font-size:clamp(21px, 3.2cqi, 56px); }
-  #proj-galdr-tsd .titlebar{ padding-left:90px; }
+  #proj-galdr-tsd .titlebar{ padding-right:90px; }
   #proj-galdr-tsd .tag{ font-size:clamp(12px, 1.1cqi, 17px); line-height:0.95; padding:16px; min-height:64px; }
   #proj-galdr-tsd .date{ font-size:13px; top:2px; }
 }
@@ -915,7 +824,7 @@
 #proj-galdr-tsd .titlebar{ max-width:calc(100% + 10px); }
 #proj-galdr-tsd .title{ overflow-wrap:normal; word-break:keep-all; }
 
-#proj-galdr-tsd .titlebar{ width:98% !important; max-width:none !important; box-sizing:border-box !important; display:flex !important; align-items:center !important; justify-content:flex-end !important; }
+#proj-galdr-tsd .titlebar{ width:98% !important; max-width:none !important; box-sizing:border-box !important; display:flex !important; align-items:center !important; justify-content:flex-start !important; }
 #proj-galdr-tsd .titlebar .title{ width:auto !important; white-space:nowrap !important; letter-spacing:.07em !important; }
 @media (min-width:768px){
   #proj-galdr-tsd .titlebar{ height:3.58vw !important; padding:0 1.32vw !important; }
@@ -944,6 +853,97 @@
 <div class="tag">Audio Programming &amp; Wwise</div>
 <div class="tag">Sound Design &amp;<br/>Music Composition</div>
 <div class="tag">Unity &amp; C#</div>
+</div>
+</div>
+</a>
+</div></div><style class="transform-vars">
+    .fe-block-32dd2fa9f384acb7e586 {
+      --opacity: 100%;
+      --translate-x: 0px;
+      --translate-y: 0px;
+      --rotation: 0deg;
+      --scale-x: 100%;
+      --scale-y: 100%;
+      --skew-x: 0deg;
+      --skew-y: 0deg;
+      --origin-x: 50%;
+      --origin-y: 50%;
+      --block-transform: none;
+
+      opacity: var(--opacity, 1);
+      transform: var(--block-transform);
+      transform-origin: var(--origin-x) var(--origin-y);
+    }
+  </style><style class="transform-overrides-vars">
+</style></div></div></div><div class="fe-block fe-block-9945d341612cfd1b96ab"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-code code-block" data-block-type="1337" data-definition-name="website.components.code" data-sqsp-block="code" data-website-component-id="9945d341612cfd1b96ab" id="block-9945d341612cfd1b96ab"><div class="sqs-block-content"><div class="sqs-code-container"><link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+#proj-viscerate-tsd{ box-sizing:border-box; container-type:inline-size; }
+#proj-viscerate-tsd *{ box-sizing:border-box; }
+#proj-viscerate-tsd a{ display:block; text-decoration:none; color:inherit; }
+#proj-viscerate-tsd .card{ position:relative; border-radius:12px; padding:18px; background:transparent; transition: transform .2s ease, box-shadow .2s ease; }
+#proj-viscerate-tsd:hover .card{ transform:scale(1.02); box-shadow:0 18px 40px rgba(0,0,0,.35); }
+#proj-viscerate-tsd .date{ position:absolute; left:18px; top:-6px; color:#ff2d55; font-family:"Source Code Pro", monospace; letter-spacing:.14em; font-weight:900; font-size:17px; transition: transform .25s ease; }
+#proj-viscerate-tsd:hover .date{ transform:translateX(-34px); }
+#proj-viscerate-tsd .media{ position:relative; border:2px solid #ff2d55; margin-top:20px; transform-origin:center center; transition: transform .35s ease; z-index:2; overflow:hidden; }
+#proj-viscerate-tsd:hover .media{ transform:scale(1.08); z-index:5; }
+#proj-viscerate-tsd .ratio{ position:relative; width:100%; padding-top:56.25%; overflow:hidden; }
+#proj-viscerate-tsd img, #proj-viscerate-tsd video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%; pointer-events:none; }
+#proj-viscerate-tsd .titlebar{ background:#0b0b0d; padding:12px 22px; padding-left:90px; margin-top:-30px; margin-right:-10px; margin-left:auto; width:fit-content; transition: transform .35s ease; position:relative; z-index:6; }
+#proj-viscerate-tsd:hover .titlebar{ transform:translateX(25px); }
+#proj-viscerate-tsd .title{ color:#ff2d55; font-family:"Source Code Pro", monospace; font-weight:700; letter-spacing:.07em; line-height:1; white-space:nowrap; font-size:clamp(35px, 3.2cqi, 56px); text-align:right; }
+#proj-viscerate-tsd .tags{ margin-top:16px; display:grid; grid-template-columns:1fr 1fr;  gap:14px; position:relative; z-index:1; }
+#proj-viscerate-tsd .tag{ border:1px solid #ff2d55; background:#0d0d0d; padding:16px; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.1; font-family:"Source Code Pro", monospace; font-size:clamp(16px, 1.4cqi, 20px); min-height:64px; }
+#proj-viscerate-tsd .tag.full{ grid-column:1 / -1; }
+@media (max-width:1700px){
+  #proj-viscerate-tsd .title{ white-space:normal; letter-spacing:.14em; text-align:left; font-size:clamp(21px, 3.2cqi, 56px); }
+  #proj-viscerate-tsd .titlebar{ padding-left:90px; }
+  #proj-viscerate-tsd .tag{ font-size:clamp(12px, 1.1cqi, 17px); line-height:0.95; padding:16px; min-height:64px; }
+  #proj-viscerate-tsd .date{ font-size:13px; top:2px; }
+}
+@media (max-width:1400px){ #proj-viscerate-tsd .title{ font-size:clamp(15px, 3.2cqi, 56px); } }
+@media (max-width:900px){ #proj-viscerate-tsd .title{ font-size:clamp(12px, 3.2cqi, 56px); } }
+@media (max-width:640px){
+  #proj-viscerate-tsd .title{ white-space:normal; letter-spacing:.14em; }
+  #proj-viscerate-tsd .tag{ font-size:clamp(15px, 1.0cqi, 15px); padding:10px; }
+}
+
+@media (min-width:768px){
+  #proj-viscerate-tsd .tags{ grid-auto-rows:minmax(72px, auto); }
+  #proj-viscerate-tsd .tag{ min-height:0; }}
+/* at every width the tags stay inside the card and the title bar never sticks out past it; words are never split */
+#proj-viscerate-tsd .tags > .tag{ min-width:0; overflow-wrap:normal; word-break:keep-all; }
+#proj-viscerate-tsd .titlebar{ max-width:calc(100% + 10px); }
+#proj-viscerate-tsd .title{ overflow-wrap:normal; word-break:keep-all; }
+
+#proj-viscerate-tsd .titlebar{ width:98% !important; max-width:none !important; box-sizing:border-box !important; display:flex !important; align-items:center !important; justify-content:flex-end !important; }
+#proj-viscerate-tsd .titlebar .title{ width:auto !important; white-space:nowrap !important; letter-spacing:.07em !important; }
+@media (min-width:768px){
+  #proj-viscerate-tsd .titlebar{ height:3.58vw !important; padding:0 1.32vw !important; }
+  #proj-viscerate-tsd .titlebar .title{ font-size:min(1.92vw, calc(38vw / 6.03)) !important; }
+  /* the tags scale with the window in the same way: text, box height and inner space */
+  #proj-viscerate-tsd .tags{ grid-auto-rows:minmax(4.36vw, auto) !important; }
+  #proj-viscerate-tsd .tag{ font-size:0.98vw !important; padding:0.6vw 0.65vw !important; line-height:1.1 !important; }
+}
+</style>
+<div id="proj-viscerate-tsd">
+<a href="viscerate.html">
+<div class="card">
+<div class="date">2025</div>
+<div class="media">
+<div class="ratio">
+<video data-pf-autoplay="" loop="" muted="" playsinline="" preload="none">
+<source src="https://pub-16d87adc010f4ebbac1090ca540710c9.r2.dev/viscerate_showcasev2.mp4" type="video/mp4"/>
+</video>
+</div>
+</div>
+<div class="titlebar">
+<div class="title">VISCERATE</div>
+</div>
+<div class="tags">
+<div class="tag">Stat Modifier System</div>
+<div class="tag">Audio Programming &amp; Wwise</div>
+<div class="tag">Enemy AI</div>
+<div class="tag">Unreal Engine, C++, Blueprints</div>
 </div>
 </div>
 </a>
