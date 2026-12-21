@@ -98,6 +98,9 @@
 .pf-links__row { display: flex; gap: 24px; }
 .pf-links__row img { display: block; width: 40px; height: auto; transition: transform 0.15s ease; }
 .pf-links__row a:hover img { transform: scale(1.2); }
+.pf-links__row a { text-decoration: none !important; }
+.pf-links__text { display: block; font-family: var(--pf-font); font-weight: 900; font-size: 26px; line-height: 40px; letter-spacing: 0.08em; color: #000; transition: transform 0.15s ease; }   /* a link with no icon file: its name, as tall as the icons */
+.pf-links__row a:hover .pf-links__text { transform: scale(1.2); }
 
 /* contributions list */
 .pf-contrib { position: relative; background: var(--pf-dark); container-type: inline-size; color: var(--pf-text); font-family: var(--pf-font); }
