@@ -806,6 +806,13 @@
 
     tracks.forEach(function (t, i) { t.addEventListener('click', function () { if (i === cur) toggle(); else select(i, true); }); });
     play.addEventListener('click', toggle);
+    // the mouse wheel over the track list only ever moves the list, never the page (also at its top and bottom)
+    var list = p.querySelector('.pf-player__list');
+    list.addEventListener('wheel', function (e) {
+      if (e.ctrlKey) return;   // zooming the page still works
+      e.preventDefault();
+      list.scrollTop += e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * list.clientHeight : e.deltaY;
+    }, { passive: false });
     audio.addEventListener('play', function () { play.textContent = '❚❚'; p.classList.add('is-playing'); syncVideo(); });
     audio.addEventListener('pause', function () { play.textContent = '▶'; p.classList.remove('is-playing'); syncVideo(); });
     audio.addEventListener('loadedmetadata', function () { end.textContent = fmt(audio.duration); });

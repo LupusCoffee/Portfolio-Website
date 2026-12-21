@@ -214,7 +214,7 @@
 .pf-player__play:hover { background: #ff2d55; color: #101010; }
 .pf-player__seek { flex: 1; min-width: 40px; accent-color: #ff2d55; cursor: pointer; }
 .pf-player__time { flex-shrink: 0; font-size: 12px; white-space: nowrap; }
-.pf-player__list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding-right: 10px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #b52d46 var(--pf-dark); }
+.pf-player__list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding-right: 10px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #b52d46 var(--pf-dark); }
 .pf-player__list::-webkit-scrollbar { width: 8px; }
 .pf-player__list::-webkit-scrollbar-track { background: var(--pf-dark); }
 .pf-player__list::-webkit-scrollbar-thumb { background: #b52d46; }
