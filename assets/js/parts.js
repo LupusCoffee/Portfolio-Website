@@ -724,3 +724,112 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fix);
   var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fix, 150); });
 })();
+
+/* Music player (.pf-player): track list, waveform and timeline, picture or video and description of the chosen track. */
+(function () {
+  var PLAYED = '#ff2d55', REST = '#4a4a50';
+  function fmt(t) {
+    if (!isFinite(t) || t < 0) t = 0;
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function init(p) {
+    var audio = p.querySelector('.pf-player__audio'), tracks = Array.prototype.slice.call(p.querySelectorAll('.pf-player__track'));
+    var wave = p.querySelector('.pf-player__wave'), seek = p.querySelector('.pf-player__seek'), play = p.querySelector('.pf-player__play');
+    var now = p.querySelector('.pf-player__time--now'), end = p.querySelector('.pf-player__time--end');
+    var media = p.querySelector('.pf-player__media'), text = p.querySelector('.pf-player__text'), title = p.querySelector('.pf-player__title');
+    var cur = -1, peaks = null, cache = {}, seen = false;
+    if (!tracks.length) return;
+
+    function progress() { return audio.duration ? audio.currentTime / audio.duration : 0; }
+    function draw() {
+      var w = wave.clientWidth, h = wave.clientHeight, r = window.devicePixelRatio || 1;
+      if (!w || !h) return;
+      if (wave.width !== Math.round(w * r) || wave.height !== Math.round(h * r)) { wave.width = Math.round(w * r); wave.height = Math.round(h * r); }
+      var c = wave.getContext('2d'); c.setTransform(r, 0, 0, r, 0, 0); c.clearRect(0, 0, w, h);
+      var bars = Math.max(1, Math.floor(w / 4)), done = progress();
+      for (var i = 0; i < bars; i++) {
+        var a = peaks ? peaks[Math.floor(i / bars * peaks.length)] : 0;
+        var bh = Math.max(2, a * h);
+        c.fillStyle = i / bars < done ? PLAYED : REST;
+        c.fillRect(i * 4, (h - bh) / 2, 2.5, bh);
+      }
+    }
+    function loadPeaks(src, i) {
+      peaks = cache[src] || null; draw();
+      if (!src || cache[src] || !window.fetch) return;
+      var Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!Ctx) return;
+      fetch(src).then(function (r) { return r.arrayBuffer(); }).then(function (b) {
+        return new Promise(function (ok, no) { new Ctx(1, 1, 44100).decodeAudioData(b, ok, no); });
+      }).then(function (buf) {
+        var d = buf.getChannelData(0), n = 600, step = Math.max(1, Math.floor(d.length / n)), out = [], top = 0;
+        for (var k = 0; k < n; k++) {
+          var m = 0;
+          for (var j = k * step, e = Math.min(d.length, j + step); j < e; j += 8) { var v = Math.abs(d[j]); if (v > m) m = v; }
+          out.push(m); if (m > top) top = m;
+        }
+        cache[src] = out.map(function (v) { return top ? v / top : 0; });
+        if (cur === i) { peaks = cache[src]; draw(); }
+      }).catch(function () {});   // file on another site without sharing rights: the timeline still works
+    }
+    function showMedia(t) {
+      var src = t.getAttribute('data-media'), kind = t.getAttribute('data-kind');
+      if (kind === 'image') media.innerHTML = '<img alt="" src="' + src + '"/>';
+      else if (kind === 'video') media.innerHTML = '<video muted loop playsinline preload="metadata" src="' + src + '"></video>';
+      else media.innerHTML = '<div class="pf-player__empty">picture or video: choose a file in the manager</div>';
+    }
+    function syncVideo() {
+      var v = media.querySelector('video'); if (!v) return;
+      if (audio.paused) v.pause(); else { var q = v.play(); if (q && q.catch) q.catch(function () {}); }
+    }
+    function select(i, start) {
+      var t = tracks[i]; if (!t) return;
+      cur = i;
+      tracks.forEach(function (x, k) { x.classList.toggle('is-current', k === i); });
+      var src = t.getAttribute('data-src') || '';
+      audio.pause();
+      if (src) audio.src = src; else audio.removeAttribute('src');
+      p.classList.toggle('is-silent', !src);
+      title.textContent = t.querySelector('.pf-player__name').textContent;
+      var tpl = t.querySelector('template'); text.innerHTML = tpl ? tpl.innerHTML : '';
+      showMedia(t);
+      seek.value = 0; now.textContent = '0:00'; end.textContent = '0:00';
+      if (seen || start) loadPeaks(src, i); else { peaks = null; draw(); }
+      if (start && src) { var q = audio.play(); if (q && q.catch) q.catch(function () {}); }
+    }
+    function toggle() {
+      if (!audio.getAttribute('src')) return;
+      if (audio.paused) { var q = audio.play(); if (q && q.catch) q.catch(function () {}); } else audio.pause();
+    }
+
+    tracks.forEach(function (t, i) { t.addEventListener('click', function () { if (i === cur) toggle(); else select(i, true); }); });
+    play.addEventListener('click', toggle);
+    audio.addEventListener('play', function () { play.textContent = '❚❚'; p.classList.add('is-playing'); syncVideo(); });
+    audio.addEventListener('pause', function () { play.textContent = '▶'; p.classList.remove('is-playing'); syncVideo(); });
+    audio.addEventListener('loadedmetadata', function () { end.textContent = fmt(audio.duration); });
+    audio.addEventListener('timeupdate', function () {
+      now.textContent = fmt(audio.currentTime);
+      if (!seek.__dragging) seek.value = Math.round(progress() * 1000);
+      draw();
+    });
+    audio.addEventListener('ended', function () { if (cur + 1 < tracks.length) select(cur + 1, true); else { audio.currentTime = 0; draw(); } });
+    seek.addEventListener('input', function () { seek.__dragging = true; if (audio.duration) audio.currentTime = seek.value / 1000 * audio.duration; });
+    seek.addEventListener('change', function () { seek.__dragging = false; });
+    wave.addEventListener('click', function (e) {
+      if (!audio.duration) return;
+      var r = wave.getBoundingClientRect(); audio.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * audio.duration;
+    });
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 100); });
+
+    select(0, false);
+    // the waveform of the first track is only fetched once the player is on screen
+    if (window.IntersectionObserver) {
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { seen = true; io.disconnect(); loadPeaks(tracks[cur].getAttribute('data-src') || '', cur); }
+      }, { rootMargin: '200px' });
+      io.observe(p);
+    } else { seen = true; loadPeaks(tracks[cur].getAttribute('data-src') || '', cur); }
+  }
+  function start() { document.querySelectorAll('.pf-player').forEach(init); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
