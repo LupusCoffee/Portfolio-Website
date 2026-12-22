@@ -256,7 +256,12 @@
 /* buttons */
 .pf-sys__buttons { display: flex; flex-direction: column; gap: 16px; margin: 30px 6vw 0; }
 .pf-sys__rows + .pf-sys__buttons { margin-top: 70px; }
+/* optional: buttons next to each other instead of stacked (stacked again on phones) */
+.pf-sys__buttons--row { flex-direction: row; flex-wrap: wrap; }
+.pf-sys__buttons--row .pf-btn { flex: 1 1 0; }
+@media (max-width: 767px) { .pf-sys__buttons--row { flex-direction: column; } }
 .pf-btn { font-family: var(--pf-font); font-size: 13px; letter-spacing: 0.04em; color: #111 !important; text-decoration: none !important; padding: 20px 18px !important; }
+.pf-btn:hover { color: #f03552 !important; }
 
 /* text-only row shown in a box, the same look as a reflection card */
 .pf-row--boxed .pf-row__text, .pf-sys--left .pf-row--boxed .pf-row__text, .pf-sys--right .pf-row--boxed .pf-row__text { margin: 0 6vw; padding: 25px !important; background: #151515; border: 1px solid #303034; border-top: 3px solid #b52d46; transition: border-color .2s ease; }
