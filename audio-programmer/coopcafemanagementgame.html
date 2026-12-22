@@ -658,459 +658,55 @@
 <section data-test="page-section" data-section-theme="dark" class="page-section pf-part pf-more" data-section-id="a00ce85d1c512085a045c683">
 <div class="content-wrapper"><div class="pf-more__head"><h2 class="pf-more__title">MORE PROJECTS</h2></div><div class="pf-more__grid"><div class="pf-more__card"><link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
 <style>
-#proj-galdr-more{
-  box-sizing:border-box;
-  container-type:inline-size;
-}
-#proj-galdr-more *{ box-sizing:border-box; }
-#proj-galdr-more a{
-  display:block;
-  text-decoration:none;
-  color:inherit;
-}
-/* CARD */
-#proj-galdr-more .card{
-  position:relative;
-  border-radius:12px;
-  padding:18px;
-  background:transparent;
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-#proj-galdr-more:hover .card{
-  transform:scale(1.02);
-  box-shadow:0 18px 40px rgba(0,0,0,.35);
-}
-/* DATE — RIGHT */
-#proj-galdr-more .date{
-  position:absolute;
-  right:18px;
-  top:-6px;
-  color:#ff2d55;
-  font-family:"Source Code Pro", monospace;
-  letter-spacing:.14em;
-  font-weight:900;
-  font-size:17px;
-  transition: transform .25s ease;
-}
-#proj-galdr-more:hover .date{
-  transform:translateX(34px);
-}
-/* MEDIA */
-#proj-galdr-more .media{
-  position:relative;
-  border:2px solid #ff2d55;
-  margin-top:20px;
-  transform-origin:center center;
-  transition: transform .35s ease;
-  z-index:2;
-  overflow:hidden;
-}
-#proj-galdr-more:hover .media{
-  transform:scale(1.08);
-  z-index:5;
-}
-/* 16:9 */
-#proj-galdr-more .ratio{
-  position:relative;
-  width:100%;
-  padding-top:56.25%;
-  overflow:hidden;
-}
-/* VIDEO */
-#proj-galdr-more video{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:20% 50%;
-  pointer-events:none;
-}
-/* TITLE SLAB — LEFT */
-#proj-galdr-more .titlebar{
-  background:#0b0b0d;
-  padding:12px 22px;
-  padding-right:98px;
-  margin-top:-30px;
-  margin-left:-10px;
-  width:fit-content;
-  transition: transform .35s ease;
-  position:relative;
-  z-index:6;
-}
-#proj-galdr-more:hover .titlebar{
-  transform:translateX(-25px);
-}
-/* TITLE */
-#proj-galdr-more .title{
-  color:#ff2d55;
-  font-family:"Source Code Pro", monospace;
-  font-weight:700;
-  letter-spacing:.07em;
-  line-height:1;
-  white-space:nowrap;
-  font-size:clamp(35px, 3.2cqi, 56px);
-  text-align:left;
-}
-/* TAG GRID */
-#proj-galdr-more .tags{
-  margin-top:16px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-  position:relative;
-  z-index:1;
-}
-/* TAG */
-#proj-galdr-more .tag{
-  border:1px solid #ff2d55;
-  background:#0d0d0d;
-  padding:16px;
-  min-height:64px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  line-height:1.1;
-  font-family:"Source Code Pro", monospace;
-  font-size:clamp(16px, 1.4cqi, 20px);
-}
-#proj-galdr-more .tag.full{ grid-column:1 / -1; }
-/* TABLET / MID SCREENS */
+#proj-viscerate-audio-more{ box-sizing:border-box; container-type:inline-size; }
+#proj-viscerate-audio-more *{ box-sizing:border-box; }
+#proj-viscerate-audio-more a{ display:block; text-decoration:none; color:inherit; }
+#proj-viscerate-audio-more .card{ position:relative; border-radius:12px; padding:18px; background:transparent; transition: transform .2s ease, box-shadow .2s ease; }
+#proj-viscerate-audio-more:hover .card{ transform:scale(1.02); box-shadow:0 18px 40px rgba(0,0,0,.35); }
+#proj-viscerate-audio-more .date{ position:absolute; right:18px; top:-6px; color:#ff2d55; font-family:"Source Code Pro", monospace; letter-spacing:.14em; font-weight:900; font-size:17px; transition: transform .25s ease; }
+#proj-viscerate-audio-more:hover .date{ transform:translateX(34px); }
+#proj-viscerate-audio-more .media{ position:relative; border:2px solid #ff2d55; margin-top:20px; transform-origin:center center; transition: transform .35s ease; z-index:2; overflow:hidden; }
+#proj-viscerate-audio-more:hover .media{ transform:scale(1.08); z-index:5; }
+#proj-viscerate-audio-more .ratio{ position:relative; width:100%; padding-top:56.25%; overflow:hidden; }
+#proj-viscerate-audio-more img, #proj-viscerate-audio-more video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%; pointer-events:none; }
+#proj-viscerate-audio-more .titlebar{ background:#0b0b0d; padding:12px 22px; padding-right:90px; margin-top:-30px; margin-left:-10px; width:fit-content; transition: transform .35s ease; position:relative; z-index:6; }
+#proj-viscerate-audio-more:hover .titlebar{ transform:translateX(-25px); }
+#proj-viscerate-audio-more .title{ color:#ff2d55; font-family:"Source Code Pro", monospace; font-weight:700; letter-spacing:.07em; line-height:1; white-space:nowrap; font-size:clamp(35px, 3.2cqi, 56px);  }
+#proj-viscerate-audio-more .tags{ margin-top:16px; display:grid; grid-template-columns:1fr 1fr;  gap:14px; position:relative; z-index:1; }
+#proj-viscerate-audio-more .tag{ border:1px solid #ff2d55; background:#0d0d0d; padding:16px; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.1; font-family:"Source Code Pro", monospace; font-size:clamp(16px, 1.4cqi, 20px); min-height:64px; }
+#proj-viscerate-audio-more .tag.full{ grid-column:1 / -1; }
 @media (max-width:1700px){
-  #proj-galdr-more .title{
-    white-space:normal;
-    letter-spacing:.14em;
-    text-align:left;
-    font-size:clamp(21px, 3.2cqi, 56px);
-  }
-  #proj-galdr-more .titlebar{
-  padding-right:80px;
+  #proj-viscerate-audio-more .title{ white-space:normal; letter-spacing:.14em; text-align:left; font-size:clamp(21px, 3.2cqi, 56px); }
+  #proj-viscerate-audio-more .titlebar{ padding-right:90px; }
+  #proj-viscerate-audio-more .tag{ font-size:clamp(12px, 1.1cqi, 17px); line-height:0.95; padding:16px; min-height:64px; }
+  #proj-viscerate-audio-more .date{ font-size:13px; top:2px; }
 }
-  #proj-galdr-more .tag{
-    font-size:clamp(12px, 1.1cqi, 17px);
-    line-height:0.95;
-    padding:16px;
-    min-height:64px;
-  }
-      #proj-galdr-more .date{
-  font-size:13px;
-  top:2px;
-}
-}
-@media (max-width:1400px){
-#proj-galdr-more .title{
-    white-space:normal;
-    letter-spacing:.14em;
-    text-align:left;
-    font-size:clamp(13px, 3.2cqi, 56px);
-  }
-  #proj-galdr-more .titlebar{
-  padding-right:80px;
-}
-  #proj-galdr-more .tag{
-    font-size:clamp(12px, 1.1cqi, 17px);
-    line-height:0.95;
-    padding:16px;
-    min-height:64px;
-  }
-    #proj-galdr-more .date{
-  font-size:13px;
-  top:2px;
-}
-}
-@media (max-width:900px){
-#proj-galdr-more .title{
-    white-space:normal;
-    letter-spacing:.14em;
-    text-align:left;
-    font-size:clamp(12px, 3.2cqi, 56px);
-  }
-  #proj-galdr-more .titlebar{
- padding-right:80px;
-}
-  #proj-galdr-more .tag{
-    font-size:clamp(12px, 1.1cqi, 17px);
-    line-height:0.95;
-    padding:16px;
-    min-height:64px;
-  }
-      #proj-galdr-more .date{
-  font-size:13px;
-  top:2px;
-}
-}
-/* MOBILE */
+@media (max-width:1400px){ #proj-viscerate-audio-more .title{ font-size:clamp(15px, 3.2cqi, 56px); } }
+@media (max-width:900px){ #proj-viscerate-audio-more .title{ font-size:clamp(12px, 3.2cqi, 56px); } }
 @media (max-width:640px){
-  #proj-galdr-more .title{
-    white-space:normal;
-    letter-spacing:.14em;
-  }
-  #proj-galdr-more .tag{
-    font-size:clamp(15px, 1.0cqi, 15px);
-    padding:10px;
-  }
+  #proj-viscerate-audio-more .title{ white-space:normal; letter-spacing:.14em; }
+  #proj-viscerate-audio-more .tag{ font-size:clamp(15px, 1.0cqi, 15px); padding:10px; }
 }
 
 @media (min-width:768px){
-  #proj-galdr-more .tags{ grid-auto-rows:minmax(72px, auto); }
-  #proj-galdr-more .tag{ min-height:0; }}
+  #proj-viscerate-audio-more .tags{ grid-auto-rows:minmax(72px, auto); }
+  #proj-viscerate-audio-more .tag{ min-height:0; }}
 /* at every width the tags stay inside the card and the title bar never sticks out past it; words are never split */
-#proj-galdr-more .tags > .tag{ min-width:0; overflow-wrap:normal; word-break:keep-all; }
-#proj-galdr-more .titlebar{ max-width:calc(100% + 10px); }
-#proj-galdr-more .title{ overflow-wrap:normal; word-break:keep-all; }
+#proj-viscerate-audio-more .tags > .tag{ min-width:0; overflow-wrap:normal; word-break:keep-all; }
+#proj-viscerate-audio-more .titlebar{ max-width:calc(100% + 10px); }
+#proj-viscerate-audio-more .title{ overflow-wrap:normal; word-break:keep-all; }
 
-#proj-galdr-more .titlebar{ width:98% !important; max-width:none !important; box-sizing:border-box !important; display:flex !important; align-items:center !important; justify-content:flex-start !important; }
-#proj-galdr-more .titlebar .title{ width:auto !important; white-space:nowrap !important; letter-spacing:.07em !important; }
+#proj-viscerate-audio-more .titlebar{ width:98% !important; max-width:none !important; box-sizing:border-box !important; display:flex !important; align-items:center !important; justify-content:flex-start !important; }
+#proj-viscerate-audio-more .titlebar .title{ width:auto !important; white-space:nowrap !important; letter-spacing:.07em !important; }
 @media (min-width:768px){
-  #proj-galdr-more .titlebar{ height:3.58vw !important; padding:0 1.32vw !important; }
-  #proj-galdr-more .titlebar .title{ font-size:min(1.92vw, calc(38vw / 14.74)) !important; }
+  #proj-viscerate-audio-more .titlebar{ height:3.58vw !important; padding:0 1.32vw !important; }
+  #proj-viscerate-audio-more .titlebar .title{ font-size:min(1.92vw, calc(38vw / 6.03)) !important; }
   /* the tags scale with the window in the same way: text, box height and inner space */
-  #proj-galdr-more .tags{ grid-auto-rows:minmax(4.36vw, auto) !important; }
-  #proj-galdr-more .tag{ font-size:0.98vw !important; padding:0.6vw 0.65vw !important; line-height:1.1 !important; }
+  #proj-viscerate-audio-more .tags{ grid-auto-rows:minmax(4.36vw, auto) !important; }
+  #proj-viscerate-audio-more .tag{ font-size:0.98vw !important; padding:0.6vw 0.65vw !important; line-height:1.1 !important; }
 }
 </style>
-<div id="proj-galdr-more">
-<a href="galdr.html">
-<div class="card">
-<div class="date">jan 2025 – feb 2025</div>
-<div class="media">
-<div class="ratio">
-<video data-pf-autoplay="" loop="" muted="" playsinline="" preload="none">
-<source src="https://pub-16d87adc010f4ebbac1090ca540710c9.r2.dev/galdr_showcase.mp4" type="video/mp4"/>
-</video>
-</div>
-</div>
-<div class="titlebar">
-<div class="title">GALDR: FORGOTTEN SONGS</div>
-</div>
-<div class="tags">
-<div class="tag">Music-Based Input System</div>
-<div class="tag">Audio Programming &amp; Wwise</div>
-<div class="tag full">Unity &amp; C#</div>
-</div>
-</div>
-</a>
-</div></div><div class="pf-more__card"><link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
-<style>
-#proj-viscerate-more{
-  box-sizing:border-box;
-  container-type:inline-size;
-}
-#proj-viscerate-more *{ box-sizing:border-box; }
-#proj-viscerate-more a{
-  display:block;
-  text-decoration:none;
-  color:inherit;
-}
-/* CARD */
-#proj-viscerate-more .card{
-  position:relative;
-  border-radius:12px;
-  padding:18px;
-  background:transparent;
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-#proj-viscerate-more:hover .card{
-  transform:scale(1.02);
-  box-shadow:0 18px 40px rgba(0,0,0,.35);
-}
-/* DATE — LEFT */
-#proj-viscerate-more .date{
-  position:absolute;
-  left:18px;
-  top:-6px;
-  color:#ff2d55;
-  font-family:"Source Code Pro", monospace;
-  letter-spacing:.14em;
-  font-weight:900;
-  font-size:17px;
-  transition: transform .25s ease;
-}
-#proj-viscerate-more:hover .date{
-  transform:translateX(-34px);
-}
-/* MEDIA */
-#proj-viscerate-more .media{
-  position:relative;
-  border:2px solid #ff2d55;
-  margin-top:20px;
-  transform-origin:center center;
-  transition: transform .35s ease;
-  z-index:2;
-  overflow:hidden;
-}
-#proj-viscerate-more:hover .media{
-  transform:scale(1.08);
-  z-index:5;
-}
-/* 16:9 */
-#proj-viscerate-more .ratio{
-  position:relative;
-  width:100%;
-  padding-top:56.25%;
-  overflow:hidden;
-}
-/* VIDEO */
-#proj-viscerate-more video{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:20% 50%;
-  pointer-events:none;
-}
-/* TITLE SLAB — RIGHT */
-#proj-viscerate-more .titlebar{
-  background:#0b0b0d;
-  padding:12px 22px;
-  padding-left:400px;
-  margin-top:-30px;
-  margin-right:-10px;
-  margin-left:auto;
-  width:fit-content;
-  transition: transform .35s ease;
-  position:relative;
-  z-index:6;
-}
-#proj-viscerate-more:hover .titlebar{
-  transform:translateX(25px);
-}
-/* TITLE */
-#proj-viscerate-more .title{
-  color:#ff2d55;
-  font-family:"Source Code Pro", monospace;
-  font-weight:700;
-  letter-spacing:.07em;
-  line-height:1;
-  white-space:nowrap;
-  font-size:clamp(35px, 3.2cqi, 56px);
-  text-align:right;
-}
-/* TAG GRID */
-#proj-viscerate-more .tags{
-  margin-top:16px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-  position:relative;
-  z-index:1;
-}
-/* TAG */
-#proj-viscerate-more .tag{
-  border:1px solid #ff2d55;
-  background:#0d0d0d;
-  padding:16px;
-  min-height:64px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  line-height:1.1;
-  font-family:"Source Code Pro", monospace;
-  font-size:clamp(16px, 1.4cqi, 20px);
-}
-#proj-viscerate-more .tag.full{ grid-column:1 / -1; }
-/* TABLET / MID SCREENS */
-@media (max-width:1700px){
-  #proj-viscerate-more .title{
-    white-space:normal;
-    letter-spacing:.14em;
-    text-align:left;
-    font-size:clamp(21px, 3.2cqi, 56px);
-  }
-  #proj-viscerate-more .titlebar{
-    padding:12px 22px;
-    padding-left:245px;
-  }
-  #proj-viscerate-more .tag{
-    font-size:clamp(12px, 1.1cqi, 17px);
-    line-height:0.95;
-    padding:16px;
-    min-height:64px;
-  }
-  #proj-viscerate-more .date{
-    font-size:13px;
-    top:2px;
-  }
-}
-@media (max-width:1400px){
-  #proj-viscerate-more .title{
-    white-space:normal;
-    letter-spacing:.14em;
-    text-align:left;
-    font-size:clamp(13px, 3.2cqi, 56px);
-  }
-  #proj-viscerate-more .titlebar{
-    padding:12px 22px;
-    padding-left:245px;
-  }
-  #proj-viscerate-more .tag{
-    font-size:clamp(12px, 1.1cqi, 17px);
-    line-height:0.95;
-    padding:16px;
-    min-height:64px;
-  }
-  #proj-viscerate-more .date{
-    font-size:13px;
-    top:2px;
-  }
-}
-@media (max-width:900px){
-  #proj-viscerate-more .title{
-    white-space:normal;
-    letter-spacing:.14em;
-    text-align:left;
-    font-size:clamp(4px, 3.2cqi, 56px);
-  }
-  #proj-viscerate-more .titlebar{
-    padding:12px 22px;
-    padding-left:245px;
-  }
-  #proj-viscerate-more .tag{
-    font-size:clamp(12px, 1.1cqi, 17px);
-    line-height:0.95;
-    padding:16px;
-    min-height:64px;
-  }
-  #proj-viscerate-more .date{
-    font-size:13px;
-    top:2px;
-  }
-}
-/* MOBILE */
-@media (max-width:640px){
-  #proj-viscerate-more .title{
-    white-space:normal;
-    letter-spacing:.14em;
-    text-align:left;
-  }
-  #proj-viscerate-more .tag{
-    font-size:clamp(15px, 1.0cqi, 15px);
-    padding:10px;
-  }
-}
-
-@media (min-width:768px){
-  #proj-viscerate-more .tags{ grid-auto-rows:minmax(72px, auto); }
-  #proj-viscerate-more .tag{ min-height:0; }}
-/* at every width the tags stay inside the card and the title bar never sticks out past it; words are never split */
-#proj-viscerate-more .tags > .tag{ min-width:0; overflow-wrap:normal; word-break:keep-all; }
-#proj-viscerate-more .titlebar{ max-width:calc(100% + 10px); }
-#proj-viscerate-more .title{ overflow-wrap:normal; word-break:keep-all; }
-
-#proj-viscerate-more .titlebar{ width:98% !important; max-width:none !important; box-sizing:border-box !important; display:flex !important; align-items:center !important; justify-content:flex-end !important; }
-#proj-viscerate-more .titlebar .title{ width:auto !important; white-space:nowrap !important; letter-spacing:.07em !important; }
-@media (min-width:768px){
-  #proj-viscerate-more .titlebar{ height:3.58vw !important; padding:0 1.32vw !important; }
-  #proj-viscerate-more .titlebar .title{ font-size:min(1.92vw, calc(38vw / 6.03)) !important; }
-  /* the tags scale with the window in the same way: text, box height and inner space */
-  #proj-viscerate-more .tags{ grid-auto-rows:minmax(4.36vw, auto) !important; }
-  #proj-viscerate-more .tag{ font-size:0.98vw !important; padding:0.6vw 0.65vw !important; line-height:1.1 !important; }
-}
-</style>
-<div id="proj-viscerate-more">
+<div id="proj-viscerate-audio-more">
 <a href="viscerate.html">
 <div class="card">
 <div class="date">may 2025 – june 2025</div>
@@ -1128,7 +724,79 @@
 <div class="tag">Stat Modifier System</div>
 <div class="tag">Audio Programming &amp; Wwise</div>
 <div class="tag">Enemy AI</div>
-<div class="tag">Unreal Engine &amp; C++</div>
+<div class="tag">Unreal Engine, C++, Blueprints</div>
+</div>
+</div>
+</a>
+</div></div><div class="pf-more__card"><link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+#proj-starfarer-audio-more{ box-sizing:border-box; container-type:inline-size; }
+#proj-starfarer-audio-more *{ box-sizing:border-box; }
+#proj-starfarer-audio-more a{ display:block; text-decoration:none; color:inherit; }
+#proj-starfarer-audio-more .card{ position:relative; border-radius:12px; padding:18px; background:transparent; transition: transform .2s ease, box-shadow .2s ease; }
+#proj-starfarer-audio-more:hover .card{ transform:scale(1.02); box-shadow:0 18px 40px rgba(0,0,0,.35); }
+#proj-starfarer-audio-more .date{ position:absolute; left:18px; top:-6px; color:#ff2d55; font-family:"Source Code Pro", monospace; letter-spacing:.14em; font-weight:900; font-size:17px; transition: transform .25s ease; }
+#proj-starfarer-audio-more:hover .date{ transform:translateX(-34px); }
+#proj-starfarer-audio-more .media{ position:relative; border:2px solid #ff2d55; margin-top:20px; transform-origin:center center; transition: transform .35s ease; z-index:2; overflow:hidden; }
+#proj-starfarer-audio-more:hover .media{ transform:scale(1.08); z-index:5; }
+#proj-starfarer-audio-more .ratio{ position:relative; width:100%; padding-top:56.25%; overflow:hidden; }
+#proj-starfarer-audio-more img, #proj-starfarer-audio-more video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%; pointer-events:none; }
+#proj-starfarer-audio-more .titlebar{ background:#0b0b0d; padding:12px 22px; padding-left:90px; margin-top:-30px; margin-right:-10px; margin-left:auto; width:fit-content; transition: transform .35s ease; position:relative; z-index:6; }
+#proj-starfarer-audio-more:hover .titlebar{ transform:translateX(25px); }
+#proj-starfarer-audio-more .title{ color:#ff2d55; font-family:"Source Code Pro", monospace; font-weight:700; letter-spacing:.07em; line-height:1; white-space:nowrap; font-size:clamp(35px, 3.2cqi, 56px); text-align:right; }
+#proj-starfarer-audio-more .tags{ margin-top:16px; display:grid; grid-template-columns:1fr 1fr;  gap:14px; position:relative; z-index:1; }
+#proj-starfarer-audio-more .tag{ border:1px solid #ff2d55; background:#0d0d0d; padding:16px; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.1; font-family:"Source Code Pro", monospace; font-size:clamp(16px, 1.4cqi, 20px); min-height:64px; }
+#proj-starfarer-audio-more .tag.full{ grid-column:1 / -1; }
+@media (max-width:1700px){
+  #proj-starfarer-audio-more .title{ white-space:normal; letter-spacing:.14em; text-align:left; font-size:clamp(21px, 3.2cqi, 56px); }
+  #proj-starfarer-audio-more .titlebar{ padding-left:90px; }
+  #proj-starfarer-audio-more .tag{ font-size:clamp(12px, 1.1cqi, 17px); line-height:0.95; padding:16px; min-height:64px; }
+  #proj-starfarer-audio-more .date{ font-size:13px; top:2px; }
+}
+@media (max-width:1400px){ #proj-starfarer-audio-more .title{ font-size:clamp(15px, 3.2cqi, 56px); } }
+@media (max-width:900px){ #proj-starfarer-audio-more .title{ font-size:clamp(12px, 3.2cqi, 56px); } }
+@media (max-width:640px){
+  #proj-starfarer-audio-more .title{ white-space:normal; letter-spacing:.14em; }
+  #proj-starfarer-audio-more .tag{ font-size:clamp(15px, 1.0cqi, 15px); padding:10px; }
+}
+
+@media (min-width:768px){
+  #proj-starfarer-audio-more .tags{ grid-auto-rows:minmax(72px, auto); }
+  #proj-starfarer-audio-more .tag{ min-height:0; }}
+/* at every width the tags stay inside the card and the title bar never sticks out past it; words are never split */
+#proj-starfarer-audio-more .tags > .tag{ min-width:0; overflow-wrap:normal; word-break:keep-all; }
+#proj-starfarer-audio-more .titlebar{ max-width:calc(100% + 10px); }
+#proj-starfarer-audio-more .title{ overflow-wrap:normal; word-break:keep-all; }
+
+#proj-starfarer-audio-more .titlebar{ width:98% !important; max-width:none !important; box-sizing:border-box !important; display:flex !important; align-items:center !important; justify-content:flex-end !important; }
+#proj-starfarer-audio-more .titlebar .title{ width:auto !important; white-space:nowrap !important; letter-spacing:.07em !important; }
+@media (min-width:768px){
+  #proj-starfarer-audio-more .titlebar{ height:3.58vw !important; padding:0 1.32vw !important; }
+  #proj-starfarer-audio-more .titlebar .title{ font-size:min(1.92vw, calc(38vw / 6.03)) !important; }
+  /* the tags scale with the window in the same way: text, box height and inner space */
+  #proj-starfarer-audio-more .tags{ grid-auto-rows:minmax(4.36vw, auto) !important; }
+  #proj-starfarer-audio-more .tag{ font-size:0.98vw !important; padding:0.6vw 0.65vw !important; line-height:1.1 !important; }
+}
+</style>
+<div id="proj-starfarer-audio-more">
+<a href="starfarer.html">
+<div class="card">
+<div class="date">mar 2024 – june 2024</div>
+<div class="media">
+<div class="ratio">
+<video data-pf-autoplay="" loop="" muted="" playsinline="" preload="none">
+<source src="https://pub-16d87adc010f4ebbac1090ca540710c9.r2.dev/starfarer_long%20(online-video-cutter.com).mp4" type="video/mp4"/>
+</video>
+</div>
+</div>
+<div class="titlebar">
+<div class="title">STARFARER</div>
+</div>
+<div class="tags">
+<div class="tag">Audio Programming</div>
+<div class="tag">Middleware: Wwise</div>
+<div class="tag">Sound Design &amp;<br/>Music Composition</div>
+<div class="tag">Unreal Engine &amp; Blueprints</div>
 </div>
 </div>
 </a>
