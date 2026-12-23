@@ -783,7 +783,8 @@
     }
     function showMedia(t) {
       var src = t.getAttribute('data-media'), kind = t.getAttribute('data-kind');
-      media.classList.toggle('pf-player__media--whole', t.getAttribute('data-fit') === 'contain');   // whole picture, not cropped to the box
+      media.classList.toggle('pf-player__media--whole', /^contain/.test(t.getAttribute('data-fit') || ''));
+      media.classList.toggle('pf-player__media--smooth', t.getAttribute('data-fit') === 'contain-smooth');   // whole picture, not cropped to the box
       if (kind === 'image') media.innerHTML = '<img alt="" src="' + src + '"/>';
       else if (kind === 'video') media.innerHTML = '<video muted loop playsinline preload="metadata" src="' + src + '"></video>';
       else media.innerHTML = '<div class="pf-player__empty">picture or video: choose a file in the manager</div>';
