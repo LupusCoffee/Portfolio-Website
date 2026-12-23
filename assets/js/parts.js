@@ -552,7 +552,11 @@
 (function () {
   function fmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
   function boxOf(ov) { return document.querySelector('.mg-box[data-mg="' + ov.id + '"]'); }
-  function pageVideo(box) { return box && box.querySelector('.mg-slide video'); }
+  function pageVideo(box) {   // the video of the slide that is showing
+    if (!box) return null;
+    var s = box.querySelectorAll('.mg-slide')[parseInt(box.getAttribute('data-index') || '0', 10)];
+    return s && s.querySelector('video');
+  }
   function fsVideo(ov) { return ov && ov.querySelector('.mg-fs-video'); }
   function viewerOf(box) { return box && document.getElementById(box.getAttribute('data-mg')); }
   function isOpen(ov) { return ov && ov.classList.contains('is-open'); }
@@ -563,6 +567,7 @@
     var on = !!box.__sound, ov = viewerOf(box), pv = pageVideo(box), fv = fsVideo(ov);
     if (isOpen(ov)) { if (pv) pv.muted = true; if (fv) fv.muted = !on; }    // while full screen is open only it is heard
     else if (pv) pv.muted = !on;
+    box.querySelectorAll('.mg-slide video').forEach(function (o) { if (o !== pv) o.muted = true; });   // slides that are not showing stay silent
     var label = on ? 'SOUND OFF' : 'SOUND ON';
     box.querySelectorAll('.pf-vbar__sound').forEach(function (b) { b.textContent = label; });
     if (ov) {
@@ -588,13 +593,17 @@
   }
   function hook() {
     document.querySelectorAll('.pf-vbar').forEach(function (bar) {
-      var box = bar.closest('.mg-box'), v = pageVideo(box);
-      if (!v || v.__pfBar) return;
-      v.__pfBar = true;
-      ['timeupdate', 'play', 'pause', 'loadedmetadata', 'durationchange'].forEach(function (t) { v.addEventListener(t, function () { refresh(box); }); });
+      var box = bar.closest('.mg-box');
+      if (!pageVideo(box) || bar.__pfBar) return;
+      bar.__pfBar = true;
+      box.querySelectorAll('.mg-slide video').forEach(function (v) {
+        ['timeupdate', 'play', 'pause', 'loadedmetadata', 'durationchange'].forEach(function (t) { v.addEventListener(t, function () { if (v === pageVideo(box)) refresh(box); }); });
+      });
       var seek = bar.querySelector('.pf-vbar__seek');
-      seek.addEventListener('input', function () { bar.__dragging = true; if (v.duration) v.currentTime = v.duration * seek.value / 1000; refresh(box); });
+      seek.addEventListener('input', function () { var v = pageVideo(box); bar.__dragging = true; if (v && v.duration) v.currentTime = v.duration * seek.value / 1000; refresh(box); });
       seek.addEventListener('change', function () { bar.__dragging = false; });
+      // switching to another video: the bar and the sound setting follow it
+      new MutationObserver(function () { apply(box); refresh(box); }).observe(box, { attributes: true, attributeFilter: ['data-index'] });
       refresh(box);
     });
     // when full screen closes: the page video continues from the same moment, with the same sound setting
@@ -685,7 +694,7 @@
   // remember a pause pressed on the control bar
   window.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.pf-vbar__play'); if (!b) return;
-    var v = b.closest('.mg-box').querySelector('.mg-slide video');
+    var bx = b.closest('.mg-box'), v = current(bx);
     if (v) setTimeout(function () { v.__pfUserPaused = v.paused; }, 0);
   }, true);
 })();
