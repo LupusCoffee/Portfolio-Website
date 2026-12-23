@@ -282,5 +282,9 @@
 .pf-fs-sound { flex-shrink: 0; padding: 6px 10px; border: 1px solid #ff2d55; background: rgba(13, 13, 13, 0.8); color: #ff2d55; font: 700 12px/1 "Source Code Pro", monospace; letter-spacing: 0.08em; cursor: pointer; }
 .pf-fs-sound:hover { background: #ff2d55; color: #101010; }
 
-/* several videos in one box: the control bar takes the bottom edge, so the hover description is not shown there */
-.mg-box:has(.pf-vbar) .mg-caption { display: none !important; }
+/* several videos in one box: the control bar takes the bottom edge, so the hover description sits just above it and fades in */
+.mg-box:has(.pf-vbar) .mg-caption { bottom: 46px !important; transform: none !important; opacity: 0; transition: opacity .2s ease; border-top: 0; padding: 8px 14px; background: rgba(17, 17, 17, 0.8); }
+.mg-box:has(.pf-vbar):hover .mg-caption, .mg-box:has(.pf-vbar):focus-visible .mg-caption { opacity: 1; }
+.mg-box:has(.pf-vbar) .mg-caption:has(.mg-caption-title:empty) { display: none !important; }
+@media (hover: none) { .mg-box:has(.pf-vbar) .mg-caption { opacity: 1; } }
+@media (max-width: 767px) { .mg-box:has(.pf-vbar) .mg-caption { bottom: 40px !important; } }
