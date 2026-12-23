@@ -184,7 +184,7 @@
 .pf-media--empty { display: flex; align-items: center; justify-content: center; border: 2px dashed var(--pf-pink); color: var(--pf-pink); font-family: var(--pf-font); font-size: 13px; }
 .pf-row__caption { margin-top: 8px; font-family: var(--pf-font); font-size: 13px; line-height: 1.5; color: var(--pf-text); }
 .pf-row__text { min-width: 0; }
-.pf-row__text a { color: var(--pf-accent) !important; text-decoration: underline; text-underline-offset: 3px; }   /* links inside row text */
+.pf-row__text a { color: inherit !important; text-decoration: underline; text-underline-offset: 3px; }   /* links inside row text */
 /* the video and the text are centred on each other, whichever is taller (the caption hangs under the video and adds no height) */
 .pf-row { grid-template-rows: auto; align-items: center; }
 .pf-row__media { display: block; grid-column: 1; grid-row: 1; align-self: center; }
