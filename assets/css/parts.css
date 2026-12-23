@@ -119,6 +119,12 @@
 .pf-contrib__item:hover .pf-contrib__index { color: var(--pf-accent); }
 .pf-contrib__item:hover .pf-contrib__label { color: #fff; }
 .pf-contrib__item:hover::before { width: 100%; }
+@container (min-width: 851px) {   /* many contributions: two rows */
+  .pf-contrib__nav--two { flex-wrap: wrap; }
+  .pf-contrib__nav--two .pf-contrib__item { box-sizing: border-box; flex: 1 1 calc(100% / var(--pf-contrib-cols)); }
+  .pf-contrib__nav--two .pf-contrib__item--rowend::after { display: none; }
+  .pf-contrib__nav--two .pf-contrib__item--row2 { border-top: 1px solid #2a2b2f; }
+}
 @container (max-width: 850px) {
   .pf-contrib__head { padding: 22px 5% 20px; }
   .pf-contrib__title { font-size: clamp(16px, 3cqw, 24px) !important; }
