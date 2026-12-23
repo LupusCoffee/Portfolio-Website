@@ -197,6 +197,8 @@
 }
 .pf-sys--right .pf-row__media { grid-column: 2; }
 .pf-sys--right .pf-row__text { grid-column: 1; }
+.pf-row--pair .pf-row__media--second { grid-column: 2; order: 0; }   /* a row of two pictures: the second takes the text side */
+.pf-sys--right .pf-row--pair .pf-row__media--second { grid-column: 1; order: 0; }
 .pf-row__caption { height: 0; margin-top: 0 !important; overflow: visible; position: relative; top: 8px; }   /* hangs under the video, adds no height */
 .pf-row--text .pf-row__text { grid-column: 1 / -1; }
 /* trim the line spacing above the first and below the last text line, so the letters themselves are centred */
@@ -343,6 +345,7 @@
   .pf-row__text { margin-bottom: 12px; }   /* text to its video; nothing extra under the video */
   .pf-row--text .pf-row__text { margin-bottom: 0; }
   .pf-row__media, .pf-row__text, .pf-sys--right .pf-row__media, .pf-sys--right .pf-row__text { grid-column: 1; grid-row: auto; }
+  .pf-row--pair .pf-row__media--second, .pf-sys--right .pf-row--pair .pf-row__media--second { grid-column: 1; margin-top: 48px; }
   .pf-row__caption { order: 1; margin-top: 0 !important; height: 0; overflow: visible; top: 6px; }   /* adds no height under the video */
   .pf-row__text, .pf-sys--left .pf-row__text, .pf-sys--right .pf-row__text { order: -1; padding: 0; }   /* text runs edge to edge on phones */
   .pf-sys--right .pf-row__media { order: 0; }
