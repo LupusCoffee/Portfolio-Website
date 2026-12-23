@@ -9123,240 +9123,6 @@
 <section data-test="page-section" data-section-theme="dark" class="page-section pf-part pf-more" data-section-id="94d2c8dc317f50141d15471a">
 <div class="content-wrapper"><div class="pf-more__head"><h2 class="pf-more__title">MORE PROJECTS</h2></div><div class="pf-more__grid"><div class="pf-more__card"><link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
 <style>
-#proj-hoh-more{
-  box-sizing:border-box;
-  container-type:inline-size;
-}
-#proj-hoh-more *{ box-sizing:border-box; }
-#proj-hoh-more a{
-  display:block;
-  text-decoration:none;
-  color:inherit;
-}
-/* CARD */
-#proj-hoh-more .card{
-  position:relative;
-  border-radius:12px;
-  padding:18px;
-  background:transparent;
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-#proj-hoh-more:hover .card{
-  transform:scale(1.02);
-  box-shadow:0 18px 40px rgba(0,0,0,.35);
-}
-/* DATE — RIGHT */
-#proj-hoh-more .date{
-  position:absolute;
-  right:18px;
-  top:-6px;
-  color:#ff2d55;
-  font-family:"Source Code Pro", monospace;
-  letter-spacing:.14em;
-  font-weight:900;
-  font-size:17px;
-  transition: transform .25s ease;
-}
-#proj-hoh-more:hover .date{
-  transform:translateX(34px);
-}
-/* MEDIA */
-#proj-hoh-more .media{
-  position:relative;
-  border:2px solid #ff2d55;
-  margin-top:20px;
-  transform-origin:center center;
-  transition: transform .35s ease;
-  z-index:2;
-  overflow:hidden;
-}
-#proj-hoh-more:hover .media{
-  transform:scale(1.08);
-  z-index:5;
-}
-/* 16:9 */
-#proj-hoh-more .ratio{
-  position:relative;
-  width:100%;
-  padding-top:56.25%;
-  overflow:hidden;
-}
-/* IMAGE */
-#proj-hoh-more img, #proj-hoh-more video{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:50% 50%;
-  pointer-events:none;
-}
-/* TITLE SLAB — LEFT */
-#proj-hoh-more .titlebar{
-  background:#0b0b0d;
-  padding:12px 22px;
-  padding-right:70px;
-  margin-top:-30px;
-  margin-left:-10px;
-  width:fit-content;
-  transition: transform .35s ease;
-  position:relative;
-  z-index:6;
-}
-#proj-hoh-more:hover .titlebar{
-  transform:translateX(-25px);
-}
-/* TITLE */
-#proj-hoh-more .title{
-  color:#ff2d55;
-  font-family:"Source Code Pro", monospace;
-  font-weight:700;
-  letter-spacing:.07em;
-  line-height:1;
-  white-space:nowrap;
-  font-size:clamp(35px, 3.2cqi, 56px);
-}
-/* TAG GRID — 3 columns */
-#proj-hoh-more .tags{
-  margin-top:16px;
-  display:grid;
-  grid-template-columns:1fr 1fr 1fr;
-  grid-auto-rows:72px;
-  gap:14px;
-  position:relative;
-  z-index:1;
-}
-/* TAG */
-#proj-hoh-more .tag{
-  border:1px solid #ff2d55;
-  background:#0d0d0d;
-  padding:16px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  line-height:1.1;
-  font-family:"Source Code Pro", monospace;
-  font-size:clamp(16px, 1.4cqi, 20px);
-}
-#proj-hoh-more .tag.full{ grid-column:1 / -1; }
-/* TABLET / MID SCREENS */
-@media (max-width:1700px){
-  #proj-hoh-more .title{
-    white-space:normal;
-    letter-spacing:.14em;
-    text-align:left;
-    font-size:clamp(21px, 3.2cqi, 56px);
-  }
-  #proj-hoh-more .titlebar{
-    padding-right:90px;
-  }
-  #proj-hoh-more .tag{
-    font-size:clamp(12px, 1.1cqi, 17px);
-    line-height:0.95;
-    padding:16px;
-  }
-  #proj-hoh-more .date{
-    font-size:13px;
-    top:2px;
-  }
-}
-@media (max-width:1400px){
-  #proj-hoh-more .title{
-    white-space:normal;
-    letter-spacing:.14em;
-    text-align:left;
-    font-size:clamp(15px, 3.2cqi, 56px);
-  }
-  #proj-hoh-more .titlebar{
-    padding-right:90px;
-  }
-  #proj-hoh-more .tag{
-    font-size:clamp(12px, 1.1cqi, 17px);
-    line-height:0.95;
-    padding:16px;
-  }
-  #proj-hoh-more .date{
-    font-size:13px;
-    top:2px;
-  }
-}
-@media (max-width:900px){
-  #proj-hoh-more .title{
-    white-space:normal;
-    letter-spacing:.14em;
-    text-align:left;
-    font-size:clamp(12px, 3.2cqi, 56px);
-  }
-  #proj-hoh-more .titlebar{
-    padding-right:90px;
-  }
-  #proj-hoh-more .tag{
-    font-size:clamp(12px, 1.1cqi, 17px);
-    line-height:0.95;
-    padding:16px;
-  }
-  #proj-hoh-more .date{
-    font-size:13px;
-    top:2px;
-  }
-}
-/* MOBILE */
-@media (max-width:640px){
-  #proj-hoh-more .title{
-    white-space:normal;
-    letter-spacing:.14em;
-  }
-  #proj-hoh-more .tag{
-    font-size:clamp(15px, 1.0cqi, 15px);
-    padding:10px;
-  }
-}
-
-@media (min-width:768px){
-  #proj-hoh-more .tags{ grid-auto-rows:minmax(72px, auto); }
-  #proj-hoh-more .tag{ min-height:0; }}
-/* at every width the tags stay inside the card and the title bar never sticks out past it; words are never split */
-#proj-hoh-more .tags > .tag{ min-width:0; overflow-wrap:normal; word-break:keep-all; }
-#proj-hoh-more .titlebar{ max-width:calc(100% + 10px); }
-#proj-hoh-more .title{ overflow-wrap:normal; word-break:keep-all; }
-
-#proj-hoh-more .titlebar{ width:98% !important; max-width:none !important; box-sizing:border-box !important; display:flex !important; align-items:center !important; justify-content:flex-start !important; }
-#proj-hoh-more .titlebar .title{ width:auto !important; white-space:nowrap !important; letter-spacing:.07em !important; }
-@media (min-width:768px){
-  #proj-hoh-more .titlebar{ height:3.58vw !important; padding:0 1.32vw !important; }
-  #proj-hoh-more .titlebar .title{ font-size:min(1.92vw, calc(38vw / 15.41)) !important; }
-  /* the tags scale with the window in the same way: text, box height and inner space */
-  #proj-hoh-more .tags{ grid-auto-rows:minmax(4.36vw, auto) !important; }
-  #proj-hoh-more .tag{ font-size:0.98vw !important; padding:0.6vw 0.65vw !important; line-height:1.1 !important; }
-}
-</style>
-<div id="proj-hoh-more">
-<a href="hohinternship-1.html">
-<div class="card">
-<div class="date">may 2026 – present</div>
-<div class="media">
-<div class="ratio">
-<video data-pf-autoplay="" loop="" muted="" playsinline="" preload="none">
-<source src="assets/video/hohInternshipReel.mp4" type="video/mp4"/>
-</video>
-</div>
-</div>
-<div class="titlebar">
-<div class="title">HOUSE OF HOW INTERNSHIP</div>
-</div>
-<div class="tags">
-<div class="tag">Turn-Based Combat</div>
-<div class="tag">Town Building &amp; Defenses</div>
-<div class="tag">Hero Gen &amp; Stat Modification</div>
-<div class="tag">Game Feel &amp; Physics</div>
-<div class="tag">Gameplay Ability System</div>
-<div class="tag">Unreal Engine &amp; C++</div>
-</div>
-</div>
-</a>
-</div></div><div class="pf-more__card"><link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
-<style>
 #proj-cafe-more{
   box-sizing:border-box;
   container-type:inline-size;
@@ -9382,7 +9148,7 @@
 /* DATE — LEFT */
 #proj-cafe-more .date{
   position:absolute;
-  left:18px;
+  right:18px;
   top:-6px;
   color:#ff2d55;
   font-family:"Source Code Pro", monospace;
@@ -9392,7 +9158,7 @@
   transition: transform .25s ease;
 }
 #proj-cafe-more:hover .date{
-  transform:translateX(-34px);
+  transform:translateX(34px);
 }
 /* MEDIA */
 #proj-cafe-more .media{
@@ -9431,17 +9197,17 @@
 #proj-cafe-more .titlebar{
   background:#0b0b0d;
   padding:12px 22px;
-  padding-left:110px;
+  padding-right:110px;
   margin-top:-30px;
-  margin-right:-10px;
-  margin-left:auto;
+  margin-left:-10px;
+  margin-right:auto;
   width:fit-content;
   transition: transform .35s ease;
   position:relative;
   z-index:6;
 }
 #proj-cafe-more:hover .titlebar{
-  transform:translateX(25px);
+  transform:translateX(-25px);
 }
 /* TITLE */
 #proj-cafe-more .title{
@@ -9452,7 +9218,7 @@
   line-height:1;
   white-space:nowrap;
   font-size:clamp(35px, 3.2cqi, 56px);
-  text-align:right;
+  text-align:left;
 }
 /* TAG GRID — 3 columns */
 #proj-cafe-more .tags{
@@ -9486,7 +9252,7 @@
     font-size:clamp(21px, 3.2cqi, 56px);
   }
   #proj-cafe-more .titlebar{
-    padding-left:100px;
+    padding-right:100px;
   }
   #proj-cafe-more .tag{
     font-size:clamp(12px, 1.1cqi, 17px);
@@ -9509,7 +9275,7 @@
     font-size:clamp(15px, 3.2cqi, 56px);
   }
   #proj-cafe-more .titlebar{
-    padding-left:100px;
+    padding-right:100px;
   }
   #proj-cafe-more .tag{
     font-size:clamp(12px, 1.1cqi, 17px);
@@ -9532,7 +9298,7 @@
     font-size:clamp(12px, 3.2cqi, 56px);
   }
   #proj-cafe-more .titlebar{
-    padding-left:100px;
+    padding-right:100px;
   }
   #proj-cafe-more .tag{
     font-size:clamp(12px, 1.1cqi, 17px);
@@ -9567,7 +9333,7 @@
 #proj-cafe-more .titlebar{ max-width:calc(100% + 10px); }
 #proj-cafe-more .title{ overflow-wrap:normal; word-break:keep-all; }
 
-#proj-cafe-more .titlebar{ width:98% !important; max-width:none !important; box-sizing:border-box !important; display:flex !important; align-items:center !important; justify-content:flex-end !important; }
+#proj-cafe-more .titlebar{ width:98% !important; max-width:none !important; box-sizing:border-box !important; display:flex !important; align-items:center !important; justify-content:flex-start !important; }
 #proj-cafe-more .titlebar .title{ width:auto !important; white-space:nowrap !important; letter-spacing:.07em !important; }
 @media (min-width:768px){
   #proj-cafe-more .titlebar{ height:3.58vw !important; padding:0 1.32vw !important; }
@@ -9598,6 +9364,241 @@
 <div class="tag">Modular Machine Parts System</div>
 <div class="tag">Unreal Engine</div>
 <div class="tag">C++</div>
+</div>
+</div>
+</a>
+</div></div><div class="pf-more__card"><link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+#proj-triggerhappy-more{
+  box-sizing:border-box;
+  container-type:inline-size;
+}
+#proj-triggerhappy-more *{ box-sizing:border-box; }
+#proj-triggerhappy-more a{
+  display:block;
+  text-decoration:none;
+  color:inherit;
+}
+/* CARD */
+#proj-triggerhappy-more .card{
+  position:relative;
+  border-radius:12px;
+  padding:18px;
+  background:transparent;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+#proj-triggerhappy-more:hover .card{
+  transform:scale(1.02);
+  box-shadow:0 18px 40px rgba(0,0,0,.35);
+}
+/* DATE — RIGHT */
+#proj-triggerhappy-more .date{
+  position:absolute;
+  left:18px;
+  top:-6px;
+  color:#ff2d55;
+  font-family:"Source Code Pro", monospace;
+  letter-spacing:.14em;
+  font-weight:900;
+  font-size:17px;
+  transition: transform .25s ease;
+}
+#proj-triggerhappy-more:hover .date{
+  transform:translateX(-34px);
+}
+/* MEDIA */
+#proj-triggerhappy-more .media{
+  position:relative;
+  border:2px solid #ff2d55;
+  margin-top:20px;
+  transform-origin:center center;
+  transition: transform .35s ease;
+  z-index:2;
+  overflow:hidden;
+}
+#proj-triggerhappy-more:hover .media{
+  transform:scale(1.08);
+  z-index:5;
+}
+/* 16:9 */
+#proj-triggerhappy-more .ratio{
+  position:relative;
+  width:100%;
+  padding-top:56.25%;
+  overflow:hidden;
+}
+/* VIDEO */
+#proj-triggerhappy-more video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:80% 50%;
+  pointer-events:none;
+}
+/* TITLE SLAB — LEFT */
+#proj-triggerhappy-more .titlebar{
+  background:#0b0b0d;
+  padding:12px 22px;
+  padding-left:300px;
+  margin-top:-30px;
+  margin-right:-10px;
+  width:fit-content;
+  transition: transform .35s ease;
+  position:relative;
+  z-index:6;
+}
+#proj-triggerhappy-more:hover .titlebar{
+  transform:translateX(25px);
+}
+/* TITLE */
+#proj-triggerhappy-more .title{
+  color:#ff2d55;
+  font-family:"Source Code Pro", monospace;
+  font-weight:700;
+  letter-spacing:.07em;
+  line-height:1;
+  white-space:nowrap;
+  font-size:clamp(35px, 3.2cqi, 56px);
+}
+/* TAG GRID */
+#proj-triggerhappy-more .tags{
+  margin-top:16px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  position:relative;
+  z-index:1;
+}
+/* TAG */
+#proj-triggerhappy-more .tag{
+  border:1px solid #ff2d55;
+  background:#0d0d0d;
+  padding:16px;
+  min-height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  line-height:1.1;
+  font-family:"Source Code Pro", monospace;
+  font-size:clamp(16px, 1.4cqi, 20px);
+}
+#proj-triggerhappy-more .tag.full{ grid-column:1 / -1; }
+/* TABLET / MID SCREENS */
+@media (max-width:1700px){
+  #proj-triggerhappy-more .title{
+    white-space:normal;
+    letter-spacing:.14em;
+    text-align:left;
+    font-size:clamp(21px, 3.2cqi, 56px);
+  }
+  #proj-triggerhappy-more .titlebar{
+    padding-left:187px;
+  }
+  #proj-triggerhappy-more .tag{
+    font-size:clamp(12px, 1.1cqi, 17px);
+    line-height:0.95;
+    padding:16px;
+    min-height:64px;
+  }
+  #proj-triggerhappy-more .date{
+    font-size:13px;
+    top:2px;
+  }
+}
+@media (max-width:1400px){
+  #proj-triggerhappy-more .title{
+    white-space:normal;
+    letter-spacing:.14em;
+    text-align:left;
+    font-size:clamp(15px, 3.2cqi, 56px);
+  }
+  #proj-triggerhappy-more .titlebar{
+    padding-left:187px;
+  }
+  #proj-triggerhappy-more .tag{
+    font-size:clamp(12px, 1.1cqi, 17px);
+    line-height:0.95;
+    padding:16px;
+    min-height:64px;
+  }
+  #proj-triggerhappy-more .date{
+    font-size:13px;
+    top:2px;
+  }
+}
+@media (max-width:900px){
+  #proj-triggerhappy-more .title{
+    white-space:normal;
+    letter-spacing:.14em;
+    text-align:left;
+    font-size:clamp(12px, 3.2cqi, 56px);
+  }
+  #proj-triggerhappy-more .titlebar{
+    padding-left:187px;
+  }
+  #proj-triggerhappy-more .tag{
+    font-size:clamp(12px, 1.1cqi, 17px);
+    line-height:0.95;
+    padding:16px;
+    min-height:64px;
+  }
+  #proj-triggerhappy-more .date{
+    font-size:13px;
+    top:2px;
+  }
+}
+/* MOBILE */
+@media (max-width:640px){
+  #proj-triggerhappy-more .title{
+    white-space:normal;
+    letter-spacing:.14em;
+  }
+  #proj-triggerhappy-more .tag{
+    font-size:clamp(15px, 1.0cqi, 15px);
+    padding:10px;
+  }
+}
+
+#proj-triggerhappy-more .titlebar{ margin-left:auto; }
+
+@media (min-width:768px){
+  #proj-triggerhappy-more .tags{ grid-auto-rows:minmax(72px, auto); }
+  #proj-triggerhappy-more .tag{ min-height:0; }}
+/* at every width the tags stay inside the card and the title bar never sticks out past it; words are never split */
+#proj-triggerhappy-more .tags > .tag{ min-width:0; overflow-wrap:normal; word-break:keep-all; }
+#proj-triggerhappy-more .titlebar{ max-width:calc(100% + 10px); }
+#proj-triggerhappy-more .title{ overflow-wrap:normal; word-break:keep-all; }
+
+#proj-triggerhappy-more .titlebar{ width:98% !important; max-width:none !important; box-sizing:border-box !important; display:flex !important; align-items:center !important; justify-content:flex-end !important; }
+#proj-triggerhappy-more .titlebar .title{ width:auto !important; white-space:nowrap !important; letter-spacing:.07em !important; }
+@media (min-width:768px){
+  #proj-triggerhappy-more .titlebar{ height:3.58vw !important; padding:0 1.32vw !important; }
+  #proj-triggerhappy-more .titlebar .title{ font-size:min(1.92vw, calc(38vw / 8.71)) !important; }
+  /* the tags scale with the window in the same way: text, box height and inner space */
+  #proj-triggerhappy-more .tags{ grid-auto-rows:minmax(4.36vw, auto) !important; }
+  #proj-triggerhappy-more .tag{ font-size:0.98vw !important; padding:0.6vw 0.65vw !important; line-height:1.1 !important; }
+}
+</style>
+<div id="proj-triggerhappy-more">
+<a href="triggerhappy.html">
+<div class="card">
+<div class="date">sept 2025 – oct 2025</div>
+<div class="media">
+<div class="ratio">
+<video data-pf-autoplay="" loop="" muted="" playsinline="" preload="none">
+<source src="https://pub-16d87adc010f4ebbac1090ca540710c9.r2.dev/triggerhappy-showcaseV3.mp4" type="video/mp4"/>
+</video>
+</div>
+</div>
+<div class="titlebar">
+<div class="title">TRIGGER HAPPY</div>
+</div>
+<div class="tags">
+<div class="tag full">FSM-Driven Player Movement &amp; Combat System</div>
+<div class="tag full">Unreal Engine &amp; C++</div>
 </div>
 </div>
 </a>
