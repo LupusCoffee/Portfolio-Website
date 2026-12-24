@@ -85,7 +85,8 @@
       var W = container.clientWidth, H = box.clientHeight;
       if (!W) return;
       span.style.fontSize = '100px';
-      var r = span.getBoundingClientRect();
+      // layout size, not the drawn size, so a block that is scaled down as a whole still fits its text the same way
+      var r = { width: span.offsetWidth, height: span.offsetHeight };
       if (!r.width) return;
       var size = 100 * W / r.width;
       if (H && r.height) size = Math.min(size, 100 * H / r.height);
