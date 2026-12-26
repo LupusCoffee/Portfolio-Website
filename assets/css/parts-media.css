@@ -259,7 +259,7 @@
 .pf-unmute { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2147483647; display: none; align-items: center; gap: 14px; padding: 22px 34px; border: 2px solid #ff2d55; background: rgba(13, 13, 13, 0.88); color: #ff2d55; font: 700 22px/1 "Source Code Pro", monospace; letter-spacing: 0.1em; cursor: pointer; }
 .pf-unmute svg { width: 40px; height: 40px; }
 .pf-unmute:hover { background: #ff2d55; color: #101010; }
-.mg-fullscreen.pf-has-sound.pf-muted .pf-unmute { display: flex; }
+.mg-fullscreen.is-video.pf-has-sound.pf-muted .pf-unmute { display: flex; }
 
 /* the same button on the page: appears while hovering a video that has sound (always shown on touch screens) */
 .mg-box .pf-unmute--inline { display: none; padding: 14px 22px; font-size: 16px; gap: 10px; }
@@ -288,3 +288,4 @@
 .mg-box:has(.pf-vbar) .mg-caption:has(.mg-caption-title:empty) { display: none !important; }
 @media (hover: none) { .mg-box:has(.pf-vbar) .mg-caption { opacity: 1; } }
 @media (max-width: 767px) { .mg-box:has(.pf-vbar) .mg-caption { bottom: 40px !important; } }
+.mg-box.pf-on-picture .mg-caption { bottom: 0 !important; }   /* no control bar under a picture */

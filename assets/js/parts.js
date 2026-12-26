@@ -578,6 +578,7 @@
   }
   function setSound(box, on) {
     if (on) document.querySelectorAll('.mg-box').forEach(function (b) { if (b !== box && b.__sound) { b.__sound = false; apply(b); } });
+    if (on) document.querySelectorAll('.pf-player__audio').forEach(function (a) { a.pause(); });   // a video with sound pauses the music player
     box.__sound = on;
     apply(box);
   }
@@ -585,6 +586,7 @@
   // control bar on the page
   function refresh(box) {
     var bar = box.querySelector('.pf-vbar'), v = pageVideo(box);
+    if (bar) { bar.style.display = v ? '' : 'none'; box.classList.toggle('pf-on-picture', !v); }   // pictures have nothing to play
     if (!bar || !v) return;
     var d = v.duration || 0;
     if (!bar.__dragging) bar.querySelector('.pf-vbar__seek').value = d ? Math.round(1000 * v.currentTime / d) : 0;
@@ -670,7 +672,7 @@
     refresh(box2);
   }, true);
 
-  // used by nothing else now, kept for older pages
+  // the music player calls this when it starts playing
   window.pfMuteAllOnPage = function () { document.querySelectorAll('.mg-box').forEach(function (b) { if (b.__sound) { b.__sound = false; apply(b); } }); };
 })();
 
@@ -823,6 +825,7 @@
       e.preventDefault();
       list.scrollTop += e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * list.clientHeight : e.deltaY;
     }, { passive: false });
+    audio.addEventListener('play', function () { if (window.pfMuteAllOnPage) window.pfMuteAllOnPage(); });   // music and video sound are never heard together
     audio.addEventListener('play', function () { play.textContent = '❚❚'; p.classList.add('is-playing'); syncVideo(); });
     audio.addEventListener('pause', function () { play.textContent = '▶'; p.classList.remove('is-playing'); syncVideo(); });
     audio.addEventListener('loadedmetadata', function () { end.textContent = fmt(audio.duration); });
